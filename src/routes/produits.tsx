@@ -44,17 +44,18 @@ function toggle<T>(list: T[], value: T): T[] {
   return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
 }
 
-function FilterGroup<T extends string>({ title, options, selected, label, onToggle }: { title: string; options: readonly T[]; selected: T[]; label: (v: T) => string; onToggle: (v: T) => void }) {
+function FilterGroup<T extends string>({ title, options, selected, label, count, onToggle }: { title: string; options: readonly T[]; selected: T[]; label: (v: T) => string; /** Number of models of the whole catalogue the option keeps. */ count: (v: T) => number; onToggle: (v: T) => void }) {
   return (
     <fieldset className="border-t border-border py-4">
-      <legend className="float-left mb-2 w-full text-xs uppercase tracking-[0.2em] text-terracotta">{title}</legend>
+      <legend className="eyebrow float-left mb-2.5 w-full text-terracotta-deep">{title}</legend>
       <div className="clear-both grid gap-1">
         {options.map((o) => {
           const active = selected.includes(o);
           return (
-            <label key={o} className={cn("flex cursor-pointer items-center gap-3 rounded-sm border px-2.5 py-1.5 text-sm transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cobalt", active ? "border-cobalt bg-cobalt/10 font-medium text-cobalt" : "border-transparent hover:bg-muted")}>
+            <label key={o} className={cn("flex min-h-10 cursor-pointer items-center gap-3 rounded-sm border px-2.5 py-1.5 text-sm transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cobalt", active ? "border-cobalt bg-cobalt/5 font-semibold text-cobalt" : "border-transparent hover:bg-ivory")}>
               <input type="checkbox" className="h-4 w-4 accent-[var(--cobalt)] outline-none" checked={active} onChange={() => onToggle(o)} />
-              {label(o)}
+              <span className="min-w-0 flex-1">{label(o)}</span>
+              <span className="text-xs font-normal tabular-nums text-muted-foreground" aria-label={`${count(o)} modèles`}>{count(o)}</span>
             </label>
           );
         })}
@@ -107,7 +108,7 @@ function ProduitsPage() {
                 className="h-10 w-full rounded-sm border border-input bg-background pl-9 pr-3 text-sm transition-colors duration-150 placeholder:text-muted-foreground focus:border-cobalt"
               />
             </label>
-            <p className="mt-3 text-xs uppercase tracking-wider text-muted-foreground" role="status">
+            <p className="mt-3 text-xs font-medium uppercase tracking-wider text-muted-foreground" role="status">
               {visible.length} {visible.length > 1 ? "modèles" : "modèle"} · {references} {references > 1 ? "références" : "référence"}
             </p>
             <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 md:grid-cols-1">
@@ -118,9 +119,9 @@ function ProduitsPage() {
               <button type="button" onClick={reset} disabled={!hasFilters} className="h-10 rounded-sm border border-border px-3 text-xs font-semibold uppercase tracking-wider transition-colors duration-150 hover:bg-muted disabled:opacity-40 md:h-9">Réinitialiser</button>
             </div>
             <div id="filtres" className={cn("mt-3 md:block", filtersOpen ? "block animate-fade-in" : "hidden")}>
-              <FilterGroup title="Destination" options={destinationOptions} selected={destinations} label={(v) => v} onToggle={(v) => { void setFilters({ dest: list(toggle(destinations, v)) }); }} />
-              <FilterGroup title="Format" options={formatFilterOptions} selected={formatSel} label={(v) => formats[v].filterLabel} onToggle={(v) => { void setFilters({ format: list(toggle(formatSel, v)) }); }} />
-              <FilterGroup title="Forme" options={shapeOptions} selected={shapes} label={(v) => v} onToggle={(v) => { void setFilters({ forme: list(toggle(shapes, v)) }); }} />
+              <FilterGroup title="Destination" options={destinationOptions} selected={destinations} label={(v) => v} count={(v) => visibleProducts({ dest: [v] }).length} onToggle={(v) => { void setFilters({ dest: list(toggle(destinations, v)) }); }} />
+              <FilterGroup title="Format" options={formatFilterOptions} selected={formatSel} label={(v) => `${formats[v].filterLabel} cm`} count={(v) => visibleProducts({ format: [v] }).length} onToggle={(v) => { void setFilters({ format: list(toggle(formatSel, v)) }); }} />
+              <FilterGroup title="Forme" options={shapeOptions} selected={shapes} label={(v) => v} count={(v) => visibleProducts({ forme: [v] }).length} onToggle={(v) => { void setFilters({ forme: list(toggle(shapes, v)) }); }} />
             </div>
           </aside>
 

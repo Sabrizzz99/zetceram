@@ -19,8 +19,8 @@
  */
 
 @theme inline {
-  --font-sans: "DM Sans", sans-serif;
-  --font-display: "Gilda Display", serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -65,30 +65,35 @@
 
 :root {
   --radius: 0.25rem;
+  /* Official ZET CERAM palette: historic blue #30327A, signature yellow #EED819, light blue #4899CA, terracotta #B56546, ivory #F5F0E6. */
+  --cobalt: oklch(0.36 0.12 277.3);
+  --sun: oklch(0.873 0.179 101.8);
+  --sky: oklch(0.653 0.108 238.1);
+  --terracotta: oklch(0.592 0.112 41.6);
+  /* Terracotta darkened for small text: readable on white and on ivory. */
+  --terracotta-deep: oklch(0.494 0.109 40.1);
+  --ivory: oklch(0.956 0.014 84.6);
+  /* Night blue drawn from the historic blue, for dark sections: the logo's blue square stays visible on it. */
+  --ink: oklch(0.223 0.068 278.1);
   --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.03 50);
-  --card: oklch(0.972 0.014 85);
-  --card-foreground: oklch(0.235 0.03 50);
+  --foreground: var(--ink);
+  --card: var(--ivory);
+  --card-foreground: var(--ink);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.559 0.137 40.0);
+  --popover-foreground: var(--ink);
+  --primary: var(--cobalt);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.972 0.014 85);
-  --secondary-foreground: oklch(0.235 0.03 50);
-  --muted: oklch(0.965 0.016 85);
-  --muted-foreground: oklch(0.45 0.03 55);
-  --accent: oklch(0.34 0.12 260);
+  --secondary: var(--ivory);
+  --secondary-foreground: var(--ink);
+  --muted: var(--ivory);
+  --muted-foreground: oklch(0.45 0.035 278);
+  --accent: var(--cobalt);
   --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.9 0.018 80);
-  --input: oklch(0.86 0.02 80);
-  --ring: oklch(0.34 0.12 260);
-  --cobalt: oklch(0.34 0.12 260);
-  --terracotta: oklch(0.559 0.137 40.0);
-  --gold: oklch(0.72 0.085 80);
-  --celadon: oklch(0.78 0.055 155);
-  --ink: oklch(0.18 0.02 45);
+  --border: oklch(0.9 0.016 84);
+  --input: oklch(0.84 0.02 84);
+  --ring: var(--cobalt);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -153,10 +158,10 @@
   }
 
   html { scroll-behavior: smooth; }
-  h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; }
   ::selection { background: var(--accent); color: var(--accent-foreground); }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-  .on-dark :focus-visible { outline-color: var(--background); }
+  .on-dark :focus-visible { outline-color: var(--sun); }
 }
 
 /*
@@ -172,8 +177,10 @@
 @theme inline {
   --color-cobalt: var(--cobalt);
   --color-terracotta: var(--terracotta);
-  --color-gold: var(--gold);
-  --color-celadon: var(--celadon);
+  --color-terracotta-deep: var(--terracotta-deep);
+  --color-sun: var(--sun);
+  --color-sky: var(--sky);
+  --color-ivory: var(--ivory);
   --color-ink: var(--ink);
 }
 
@@ -191,6 +198,8 @@
       linear-gradient(to top, color-mix(in oklab, var(--ink) 55%, transparent) 0%, transparent 45%);
   }
 }
+/* Small capital label above a title; the colour is set where it is used. */
+@utility eyebrow { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
 @utility animate-fade-in { animation: fade-in .2s ease-out both; }
 @utility animate-reveal { animation: reveal .7s ease-out both; }
 @utility animate-slow-zoom { animation: slow-zoom 8s ease-out both; }

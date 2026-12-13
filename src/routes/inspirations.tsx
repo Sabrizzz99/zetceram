@@ -42,9 +42,9 @@ function InspirationsPage() {
       <SiteHeader />
 
       <PageHero texture={heroTexture} textureAlt="Motif du carreau Zellige">
-        <p className="text-xs uppercase tracking-[0.25em] text-gold">Inspirations</p>
+        <p className="eyebrow text-sun">Inspirations</p>
         <h1 className="mt-3 max-w-4xl text-4xl leading-[1.08] sm:text-6xl">Imaginez autrement vos espaces.</h1>
-        <p className="mt-5 max-w-xl border-l-2 border-gold pl-4 text-sm leading-relaxed text-background/90">Des photos réelles de nos carreaux posés.</p>
+        <p className="mt-5 max-w-xl border-l-2 border-sun pl-4 text-sm leading-relaxed text-background/90">Des photos réelles de nos carreaux posés.</p>
       </PageHero>
 
       <section className="bg-white py-10 sm:py-14">

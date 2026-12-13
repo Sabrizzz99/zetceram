@@ -83,7 +83,7 @@ function QuoteForm({ request, onClose }: { request: OpenRequest; onClose: () => 
   );
   const Label = ({ name, children, optional }: { name: FieldName; children: ReactNode; optional?: boolean }) => (
     <label htmlFor={`quote-${name}`} className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-      {children} {optional ? <span className="normal-case tracking-normal text-muted-foreground/70">(facultatif)</span> : <span aria-hidden="true" className="text-terracotta">*</span>}
+      {children} {optional ? <span className="normal-case tracking-normal text-muted-foreground/70">(facultatif)</span> : <span aria-hidden="true" className="text-terracotta-deep">*</span>}
     </label>
   );
   const Problem = ({ name }: { name: FieldName }) => (errors[name] ? <p id={`quote-${name}-error`} className="mt-1 text-xs text-destructive">{errors[name]}</p> : null);
@@ -91,7 +91,7 @@ function QuoteForm({ request, onClose }: { request: OpenRequest; onClose: () => 
   if (mutation.isSuccess) {
     return (
       <div className="px-6 py-14 text-center sm:px-10" role="status">
-        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-terracotta/10 text-terracotta"><Check /></span>
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-terracotta/10 text-terracotta-deep"><Check /></span>
         <h2 className="mt-5 text-3xl">Demande envoyée</h2>
         <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted-foreground">Merci. Votre demande a bien été enregistrée. {visitor ? "Nous vérifions la disponibilité auprès du revendeur le plus proche de chez vous et revenons vers vous." : "Elle sera traitée par notre équipe commerciale."}</p>
         <div className="mt-7"><Button onClick={onClose}>Fermer</Button></div>
@@ -102,7 +102,7 @@ function QuoteForm({ request, onClose }: { request: OpenRequest; onClose: () => 
   return (
     <form onSubmit={onSubmit} noValidate className="px-5 pb-8 pt-6 sm:px-10 sm:pb-10 sm:pt-8">
       <BrandLogo className="[&_img]:h-14" />
-      <p className="mt-5 text-xs uppercase tracking-[0.2em] text-terracotta">{visitor ? "Près de chez vous" : "Espace professionnels"}</p>
+      <p className="mt-5 text-xs uppercase tracking-[0.2em] text-terracotta-deep">{visitor ? "Près de chez vous" : "Espace professionnels"}</p>
       <h2 className="mt-2 text-3xl sm:text-4xl">{title}</h2>
       <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">{intros[request.type]}</p>
 
@@ -138,7 +138,7 @@ function QuoteForm({ request, onClose }: { request: OpenRequest; onClose: () => 
       {mutation.isError && <p role="alert" className="mt-5 rounded-sm border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive">L’envoi n’a pas abouti. Vérifiez votre connexion puis réessayez.</p>}
       <div className="mt-7 flex flex-wrap items-center gap-4">
         <Button type="submit" disabled={mutation.isPending}>{mutation.isPending ? "Envoi en cours…" : "Envoyer la demande"}</Button>
-        <p className="text-xs text-muted-foreground"><span className="text-terracotta">*</span> Champs obligatoires</p>
+        <p className="text-xs text-muted-foreground"><span className="text-terracotta-deep">*</span> Champs obligatoires</p>
       </div>
     </form>
   );

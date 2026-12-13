@@ -38,3 +38,5 @@
 - [x] Fiche : rotation 3D au survol, zoom au survol de l'ambiance, visionneuse plein écran avec zoom
 - [x] Héros d'accueil : texte posé sur la photo sans cadre blanc, dégradé sombre, contraste vérifié sur chaque image
 - [x] Inspirations : uniquement des photos réelles (2 photos Pompei restaurant), galerie, filtres par lieu, étiquettes, visionneuse, fichier de données unique
+
+- [x] Refonte visuelle (déc. 2026) : palette officielle (bleu #30327A, jaune #EED819, bleu clair, terre cuite, ivoire), Playfair Display et Manrope, accueil (collections, patrimoine, inspirations, réseau), filtres avec compteurs, fiche produit, pied de page

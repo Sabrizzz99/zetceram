@@ -7,15 +7,17 @@ import { SiteFooter, SiteHeader } from "../components/site-chrome";
 import { useQuote } from "../components/quote-dialog";
 import { AvailabilityButton } from "../components/availability-button";
 import { proofs } from "../lib/business";
-import { ambianceOf, type Photo } from "../lib/products";
+import { ProductCard } from "../components/product-card";
+import { visibleProducts } from "../lib/catalogue-search";
+import { ambianceOf, destinationLabel, formatIds, formats, products, type FormatId, type Photo } from "../lib/products";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "ZET CERAM — Carreaux algériens en terre cuite émaillée" },
-      { name: "description", content: "Fabricant algérien de faïences murales et de carreaux en terre cuite émaillée, vendus par un réseau de grossistes et de détaillants. Choisissez votre modèle et vérifiez sa disponibilité près de chez vous." },
+      { name: "description", content: "Fabricant algérien de faïences murales et de carreaux en terre cuite émaillée, vendus par un réseau de grossistes et de détaillants. Découvrez les collections et vérifiez la disponibilité près de chez vous." },
       { property: "og:title", content: "ZET CERAM — L’âme des carreaux algériens" },
-      { property: "og:description", content: "Choisissez votre modèle et vérifiez sa disponibilité chez le revendeur le plus proche de chez vous." },
+      { property: "og:description", content: "Découvrez les collections et vérifiez la disponibilité d’un modèle chez le revendeur le plus proche de chez vous." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -37,6 +39,22 @@ const teasers = [
   { photo: ambianceOf("30x30/Timimoune", 1), name: "Timimoune" },
 ].flatMap((s) => (isPhoto(s.photo) ? [{ photo: s.photo, name: s.name }] : []));
 const maisonImage = ambianceOf("15x30/Casbah", 1);
+
+/** The four official formats, each shown with a room shot of one of its models. */
+const collectionCovers: Record<FormatId, string> = { "28x45": "Britania", "15x30": "Zellige", "hex-29x33": "Heritage", "30x30": "Pompei" };
+const collections = formatIds.map((format) => ({
+  format,
+  title: formats[format].family,
+  use: [destinationLabel(format), formats[format].setting].filter(Boolean).join(" · "),
+  count: visibleProducts({ format: [format] }).length,
+  model: collectionCovers[format],
+  photo: ambianceOf(`${format}/${collectionCovers[format]}`),
+}));
+
+/** Models with traditional patterns shown on the home page; only those that have a tile photo. */
+const motifs = ["15x30/Zellige", "15x30/Andalous", "30x30/Arabesque", "30x30/Timgad", "28x45/Nedjma", "15x30/Tlemcene"]
+  .flatMap((id) => products.filter((p) => p.id === id && p.tiles.length > 0))
+  .slice(0, 4);
 
 const audiences = [
   { icon: Home, title: "Particuliers", benefit: "Vous construisez ou rénovez ? Indiquez le modèle et votre wilaya : nous vérifions sa disponibilité chez le revendeur le plus proche.", action: "Vérifier la disponibilité", request: null },
@@ -99,9 +117,13 @@ function Index() {
         <div aria-hidden="true" data-testid="hero-veil" className="hero-veil pointer-events-none absolute inset-0" />
         <div className="on-dark relative mx-auto flex h-full max-w-7xl items-end px-5 pb-20 pt-24 lg:px-8">
           <div data-testid="hero-text" className="text-shadow-soft max-w-2xl animate-reveal">
-            <h1 className="text-5xl leading-[1.06] text-card sm:text-6xl">L’âme des carreaux algériens.</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-background/90 sm:text-xl">Faïences murales et terres cuites émaillées pour le revêtement de tous vos espaces, disponibles chez nos grossistes et détaillants.</p>
-            <div className="mt-7 flex flex-wrap gap-3 [text-shadow:none]"><AvailabilityButton>Trouver près de chez moi</AvailabilityButton><Button variant="outline" className="border-background text-background hover:bg-background hover:text-foreground" asChild><Link to="/produits">Découvrir les produits</Link></Button></div>
+            <p className="eyebrow text-sun">Céramique algérienne · Terre cuite émaillée</p>
+            <h1 className="mt-4 text-5xl leading-[1.06] text-background sm:text-7xl">L’âme des carreaux algériens.</h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-background/90 sm:text-xl">Faïences murales et terres cuites émaillées pour le revêtement de tous vos espaces, disponibles chez nos grossistes et détaillants.</p>
+            <div className="mt-8 grid gap-3 [text-shadow:none] sm:flex sm:flex-wrap">
+              <Button variant="sun" size="lg" asChild><Link to="/produits">Découvrir les collections <ArrowRight size={16} aria-hidden="true" /></Link></Button>
+              <AvailabilityButton variant="outline" size="lg" className="border-background text-background hover:bg-background hover:text-foreground" />
+            </div>
           </div>
         </div>
         <div className="on-dark absolute bottom-5 right-20 flex items-center gap-1 bg-ink p-1 lg:right-24">
@@ -112,13 +134,13 @@ function Index() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-muted" aria-label="Nos services">
+      <section className="border-b border-border bg-ivory" aria-label="Nos services">
         <dl className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
           {proofs.map((p) => (
             <div key={p.title} className="border-border px-5 py-7 odd:border-r lg:border-r lg:px-8 lg:last:border-r-0 max-lg:[&:nth-child(-n+2)]:border-b">
-              <dt className="text-xs uppercase tracking-[0.18em] text-terracotta">{p.title}</dt>
+              <dt className="eyebrow text-terracotta-deep">{p.title}</dt>
               <dd className="mt-2">
-                {p.value && <span className="block font-display text-3xl">{p.value}</span>}
+                {p.value && <span className="block font-display text-3xl text-cobalt">{p.value}</span>}
                 <span className="mt-1 block text-base leading-relaxed text-foreground/75">{p.detail}</span>
               </dd>
             </div>
@@ -126,13 +148,89 @@ function Index() {
         </dl>
       </section>
 
-      <section className="bg-background py-16 sm:py-24" aria-labelledby="pros-title">
+      <section className="bg-background py-20 sm:py-28" aria-labelledby="collections-title">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <p className="text-xs uppercase tracking-[0.25em] text-terracotta">Particuliers et professionnels</p>
-          <h2 id="pros-title" className="mt-3 max-w-3xl text-4xl sm:text-5xl">Un réseau de revendeurs, près de chez vous.</h2>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="eyebrow text-terracotta-deep">Les collections</p>
+              <h2 id="collections-title" className="mt-4 max-w-2xl text-4xl leading-tight sm:text-5xl">Quatre formats, pour le sol et pour le mur.</h2>
+            </div>
+            <Button variant="outline" asChild><Link to="/produits">Tout le catalogue <ArrowRight size={16} aria-hidden="true" /></Link></Button>
+          </div>
+          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
+            {collections.map((c) => (
+              <li key={c.format}>
+                <Link to="/produits" search={{ format: [c.format] }} className="group block">
+                  {c.photo && <Picture photo={c.photo} alt={`Mise en situation : ${c.model}, ${c.title}`} className="aspect-[3/4] w-full" imgClassName="transition-[opacity,transform] duration-200 group-hover:scale-[1.02]" />}
+                  <h3 className="mt-4 text-xl leading-snug transition-colors duration-150 group-hover:text-cobalt sm:text-2xl">{c.title}</h3>
+                  <p className="mt-1.5 text-sm text-muted-foreground">{c.count} modèles · {c.use}</p>
+                  <p className="mt-3 inline-flex items-center gap-2 border-b border-terracotta pb-1 text-xs font-semibold uppercase tracking-widest text-foreground">Voir la collection <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1" /></p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-ivory py-20 sm:py-28" aria-labelledby="heritage-title">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+            {maisonImage && <Picture photo={maisonImage} alt="Mise en situation : salon en carreaux Casbah" className="aspect-[4/3] w-full lg:aspect-auto lg:h-full lg:min-h-[32rem]" />}
+            <div className="flex flex-col justify-center">
+              <p className="eyebrow text-terracotta-deep">Terre cuite émaillée · Patrimoine algérien</p>
+              <h2 id="heritage-title" className="mt-4 text-4xl leading-tight sm:text-5xl">Chaque carreau porte la signature des espaces traditionnels algériens.</h2>
+              <p className="mt-7 text-lg leading-relaxed text-foreground/80">Façonnées en pâte rouge, nos faïences murales et terres cuites révèlent sous l’émail brillant les nuances de la main, du feu et du temps.</p>
+              <p className="mt-4 leading-relaxed text-foreground/80">Notre passion naît de la terre cuite algérienne et des géométries historiques de ses faïences. Nous les réinterprétons avec un émail brillant, pour les architectures contemporaines comme pour les maisons de caractère.</p>
+              <blockquote className="mt-9 border-l-2 border-terracotta pl-5">
+                <p className="font-display text-2xl italic leading-snug text-cobalt sm:text-3xl">Le geste ancien, tourné vers demain.</p>
+                <footer className="mt-2 text-sm text-muted-foreground">Une fierté issue de la tradition des faïenceries algériennes.</footer>
+              </blockquote>
+            </div>
+          </div>
+
+          {motifs.length > 0 && (
+            <div className="mt-16 border-t border-border pt-12 sm:mt-20">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <h3 className="text-2xl sm:text-3xl">Des motifs traditionnels, réinterprétés.</h3>
+                <Link to="/produits" className="inline-flex items-center gap-2 border-b border-terracotta pb-1 text-xs font-semibold uppercase tracking-widest transition-colors duration-150 hover:text-cobalt">Voir tous les modèles <ArrowRight size={14} aria-hidden="true" /></Link>
+              </div>
+              <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-6">
+                {motifs.map((p) => <ProductCard key={p.id} product={p} search={{}} />)}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="bg-background py-20 sm:py-28" aria-labelledby="inspirations-title">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="eyebrow text-terracotta-deep">Inspirations</p>
+              <h2 id="inspirations-title" className="mt-4 max-w-2xl text-4xl leading-tight sm:text-5xl">Imaginez autrement vos espaces.</h2>
+            </div>
+            <Button variant="outline" asChild><Link to="/inspirations">Toutes les inspirations <ArrowRight size={16} aria-hidden="true" /></Link></Button>
+          </div>
+          <div className="mt-12 grid gap-4 sm:grid-cols-3 lg:gap-6">
+            {teasers.map((x) => (
+              <Link key={x.photo.url} to="/inspirations" className="group block">
+                <Picture photo={x.photo} alt={`Mise en situation : ${x.name}`} className="aspect-[4/5] w-full" imgClassName="transition-[opacity,transform] duration-200 group-hover:scale-[1.02]" />
+                <p className="mt-3 font-display text-xl transition-colors duration-150 group-hover:text-cobalt">{x.name}</p>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-6 text-xs text-muted-foreground">Visuels : mises en situation, pas des réalisations.</p>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-ivory py-20 sm:py-28" aria-labelledby="pros-title">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <p className="eyebrow text-terracotta-deep">Le réseau de distribution</p>
+          <h2 id="pros-title" className="mt-4 max-w-3xl text-4xl leading-tight sm:text-5xl">Un réseau de revendeurs, près de chez vous.</h2>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80">ZET CERAM n’assure pas de livraison : nos carreaux sont vendus par notre réseau de grossistes et de détaillants.</p>
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {audiences.map((a) => (
-              <li key={a.title} className="flex flex-col border border-border bg-card p-6 transition-colors duration-200 hover:border-terracotta">
+              <li key={a.title} className="flex flex-col border border-border bg-background p-6 transition-colors duration-200 hover:border-cobalt">
                 <a.icon className="text-cobalt" size={26} strokeWidth={1.5} aria-hidden="true" />
                 <h3 className="mt-5 text-2xl leading-snug">{a.title}</h3>
                 <p className="mt-3 flex-1 text-base leading-relaxed text-foreground/75">{a.benefit}</p>
@@ -143,65 +241,20 @@ function Index() {
         </div>
       </section>
 
-      <section className="on-dark bg-ink py-16 text-background sm:py-24" aria-labelledby="steps-title">
+      <section className="on-dark bg-ink py-20 text-background sm:py-28" aria-labelledby="steps-title">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <p className="text-xs uppercase tracking-[0.25em] text-gold">Comment ça marche</p>
-          <h2 id="steps-title" className="mt-3 max-w-3xl text-4xl sm:text-5xl">Du choix du modèle au point de vente, en quatre étapes.</h2>
-          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="eyebrow text-sun">Comment ça marche</p>
+          <h2 id="steps-title" className="mt-4 max-w-3xl text-4xl leading-tight sm:text-5xl">Du choix du modèle au point de vente, en quatre étapes.</h2>
+          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
               <li key={step.title} className="border-t border-background/25 pt-5">
-                <span className="font-display text-4xl text-gold" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-display text-4xl text-sun" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 text-2xl">{step.title}</h3>
                 <p className="mt-2 text-base leading-relaxed text-background/85">{step.text}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-10 max-w-2xl text-base leading-relaxed text-background/85">ZET CERAM n’assure pas de livraison : nos carreaux sont vendus par notre réseau de grossistes et de détaillants.</p>
-          <div className="mt-6"><AvailabilityButton /></div>
-        </div>
-      </section>
-
-      <section className="bg-background py-16 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[1fr_1.25fr] lg:px-8">
-          <p className="text-xs uppercase tracking-[0.25em] text-terracotta">La matière comme héritage</p>
-          <div>
-            <h2 className="text-3xl leading-tight sm:text-5xl">Chaque carreau porte la signature des espaces traditionnels algériens.</h2>
-            <p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">Façonnées en pâte rouge, nos faïences murales et terres cuites révèlent sous l’émail brillant les nuances de la main, du feu et du temps.</p>
-            <div className="mt-8"><Button asChild><Link to="/produits">Voir les produits <ArrowRight size={16} /></Link></Button></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-muted py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="text-xs uppercase tracking-[0.25em] text-terracotta">Inspirations</p>
-              <h2 className="mt-3 max-w-2xl text-4xl sm:text-5xl">Imaginez autrement vos espaces.</h2>
-            </div>
-            <Button variant="outline" asChild><Link to="/inspirations">Toutes les inspirations <ArrowRight size={16} /></Link></Button>
-          </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {teasers.map((x) => (
-              <Link key={x.photo.url} to="/inspirations" className="group block">
-                <Picture photo={x.photo} alt={`Mise en situation : ${x.name}`} className="aspect-[4/3] w-full" imgClassName="transition-[opacity,transform] duration-200 group-hover:scale-[1.02]" />
-                <p className="mt-2.5 font-display text-xl transition-colors duration-150 group-hover:text-terracotta">{x.name}</p>
-              </Link>
-            ))}
-          </div>
-          <p className="mt-6 text-xs text-muted-foreground">Visuels : mises en situation, pas des réalisations.</p>
-        </div>
-      </section>
-
-      <section className="bg-background py-16 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2 lg:px-8">
-          {maisonImage && <Picture photo={maisonImage} alt="Mise en situation : salon en carreaux Casbah" className="aspect-[4/3] w-full" />}
-          <div className="flex flex-col justify-center">
-            <p className="text-xs uppercase tracking-[0.25em] text-terracotta">La maison ZET CERAM</p>
-            <h2 className="mt-3 text-4xl sm:text-5xl">Le geste ancien, tourné vers demain.</h2>
-            <p className="mt-6 leading-relaxed text-muted-foreground">Notre passion naît de la terre cuite algérienne et des géométries historiques de ses faïences. Nous les réinterprétons avec un émail brillant, pour les architectures contemporaines comme pour les maisons de caractère.</p>
-            <p className="mt-5 leading-relaxed text-muted-foreground">Une fierté issue de la tradition des faïenceries algériennes.</p>
-          </div>
+          <div className="mt-12"><AvailabilityButton variant="sun" size="lg" /></div>
         </div>
       </section>
 

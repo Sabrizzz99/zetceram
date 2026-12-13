@@ -14,7 +14,7 @@ import { TileFrame } from "./tile-frame";
 import { useQuote } from "./quote-dialog";
 import { Button } from "./ui/button";
 
-const pagerLink = "flex h-10 w-10 items-center justify-center rounded-sm text-terracotta transition-colors duration-150 hover:bg-muted";
+const pagerLink = "flex h-10 w-10 items-center justify-center rounded-sm text-cobalt transition-colors duration-150 hover:bg-ivory";
 const galleryArrow = "absolute top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-md transition-colors duration-150 hover:bg-muted";
 const thumb = (active: boolean) => cn("block overflow-hidden rounded-md border-2 transition-colors duration-150", active ? "border-cobalt" : "border-transparent hover:border-border");
 
@@ -63,9 +63,9 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
         <nav aria-label="Fil d’Ariane" className="min-w-0 text-sm text-muted-foreground">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <li><Link to="/" className="transition-colors duration-150 hover:text-terracotta">Accueil</Link></li>
+            <li><Link to="/" className="transition-colors duration-150 hover:text-cobalt">Accueil</Link></li>
             <li aria-hidden="true">/</li>
-            <li><Link to="/produits" search={{ format: [product.format] }} className="transition-colors duration-150 hover:text-terracotta">{family}</Link></li>
+            <li><Link to="/produits" search={{ format: [product.format] }} className="transition-colors duration-150 hover:text-cobalt">{family}</Link></li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" className="truncate font-semibold text-foreground">{product.name}</li>
           </ol>
@@ -156,22 +156,26 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
             <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3">
               {features.map(([k, v]) => (
                 <div key={k}>
-                  <dt className="text-sm font-semibold">{k}</dt>
-                  <dd className="mt-1.5 text-sm text-muted-foreground">{v}</dd>
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{k}</dt>
+                  <dd className="mt-1.5 text-sm font-medium text-foreground">{v}</dd>
                 </div>
               ))}
             </dl>
           </section>
 
-          <div className="mt-8 flex flex-wrap gap-3 border-t border-border pt-8">
-            <Button variant="outline" onClick={() => openQuote({ type: "echantillon", products: interest })}>Demander un échantillon</Button>
-            {sheet.datasheetUrl ? (
-              <Button variant="outline" asChild><a href={sheet.datasheetUrl} download><Download size={16} /> Télécharger la fiche technique</a></Button>
-            ) : (
-              <Button variant="outline" onClick={() => openQuote({ type: "fiche-technique", products: interest })}><FileText size={16} /> Demander la fiche technique</Button>
-            )}
-            <AvailabilityButton product={interest}>Vérifier la disponibilité</AvailabilityButton>
-          </div>
+          <section className="mt-8 border-t border-border pt-8" aria-labelledby="product-actions">
+            <h2 id="product-actions" className="text-2xl">Ce modèle vous intéresse ?</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Nos carreaux sont vendus par notre réseau de grossistes et de détaillants : nous vérifions la disponibilité près de chez vous.</p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <AvailabilityButton product={interest} size="lg" className="sm:col-span-2">Vérifier la disponibilité</AvailabilityButton>
+              <Button variant="outline" onClick={() => openQuote({ type: "echantillon", products: interest })}>Demander un échantillon</Button>
+              {sheet.datasheetUrl ? (
+                <Button variant="outline" asChild><a href={sheet.datasheetUrl} download><Download size={16} /> Télécharger la fiche technique</a></Button>
+              ) : (
+                <Button variant="outline" onClick={() => openQuote({ type: "fiche-technique", products: interest })}><FileText size={16} /> Demander la fiche technique</Button>
+              )}
+            </div>
+          </section>
         </div>
       </div>
 
