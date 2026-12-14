@@ -191,11 +191,11 @@
 @utility text-shadow-soft { text-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--ink) 70%, transparent), 0 0.125rem 1rem color-mix(in oklab, var(--ink) 65%, transparent); }
 /* Home hero veil. Phone: the text spans the width, so the foot darkens. Wider: the left side, where the text sits, darkens. */
 @utility hero-veil {
-  background-image: linear-gradient(to top, color-mix(in oklab, var(--ink) 90%, transparent) 0%, color-mix(in oklab, var(--ink) 80%, transparent) 60%, transparent 100%);
+  background-image: linear-gradient(to top, color-mix(in oklab, var(--ink) 88%, transparent) 0%, color-mix(in oklab, var(--ink) 72%, transparent) 55%, transparent 100%);
   @media (min-width: 48rem) {
     background-image:
-      linear-gradient(to right, color-mix(in oklab, var(--ink) 84%, transparent) 0%, color-mix(in oklab, var(--ink) 78%, transparent) 52%, transparent 90%),
-      linear-gradient(to top, color-mix(in oklab, var(--ink) 55%, transparent) 0%, transparent 45%);
+      linear-gradient(to right, color-mix(in oklab, var(--ink) 76%, transparent) 0%, color-mix(in oklab, var(--ink) 66%, transparent) 42%, transparent 72%),
+      linear-gradient(to top, color-mix(in oklab, var(--ink) 50%, transparent) 0%, transparent 35%);
   }
 }
 /* Small capital label above a title; the colour is set where it is used. */

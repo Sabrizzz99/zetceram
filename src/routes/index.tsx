@@ -117,8 +117,8 @@ function Index() {
         <div aria-hidden="true" data-testid="hero-veil" className="hero-veil pointer-events-none absolute inset-0" />
         <div className="on-dark relative mx-auto flex h-full max-w-7xl items-end px-5 pb-20 pt-24 lg:px-8">
           <div data-testid="hero-text" className="text-shadow-soft max-w-2xl animate-reveal">
-            <p className="eyebrow text-sun">Céramique algérienne · Terre cuite émaillée</p>
-            <h1 className="mt-4 text-5xl leading-[1.06] text-background sm:text-7xl">L’âme des carreaux algériens.</h1>
+            <p className="eyebrow hidden text-sun sm:block">Céramique algérienne · Terre cuite émaillée</p>
+            <h1 className="text-5xl leading-[1.06] text-background sm:mt-4 sm:text-7xl">L’âme des carreaux algériens.</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-background/90 sm:text-xl">Faïences murales et terres cuites émaillées pour le revêtement de tous vos espaces, disponibles chez nos grossistes et détaillants.</p>
             <div className="mt-8 grid gap-3 [text-shadow:none] sm:flex sm:flex-wrap">
               <Button variant="sun" size="lg" asChild><Link to="/produits">Découvrir les collections <ArrowRight size={16} aria-hidden="true" /></Link></Button>
