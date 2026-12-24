@@ -40,13 +40,13 @@ describe("inspirations", () => {
     expect(wrongFormat?.productSlug).toBeNull();
   });
 
-  it("keeps both Pompei photos with unlinked labels after removing the model", () => {
+  it("restores both Pompei photo links to its model page", () => {
     const entries = inspirationEntries.filter((e) => e.model === "Pompei");
     const urls = Object.assign({}, ...entries.map((e) => url(e.image)));
     const list = buildInspirations(entries, urls);
     expect(list).toHaveLength(2);
     expect(list.map((i) => i.label)).toEqual(["Restaurant · Pompei 30 × 30 cm", "Restaurant · Pompei 30 × 30 cm"]);
-    expect(list.map((i) => i.productSlug)).toEqual([null, null]);
+    expect(list.map((i) => i.productSlug)).toEqual(["pompei", "pompei"]);
   });
 
   it("an entry without its photo is left out", () => {

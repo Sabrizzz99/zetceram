@@ -45,12 +45,12 @@ describe("catalogue réel", () => {
     expect(names("28x45")).toEqual(["Ankara", "Britania", "Dorga", "Etoile", "Gazelle", "Hexa", "Maria", "Nedjma", "Oran", "Ramos"]);
     expect(names("15x30")).toEqual(["Andalous", "Antalia", "Babel", "Bizerte", "Carthage", "Casbah", "Chardon", "Chems", "Eclips", "Hammamet", "Kamar", "Plaza", "Senia", "Sfax", "Siirt", "Tavira", "Tlemcene", "Wejda", "Zellige"]);
     expect(names("hex-29x33")).toEqual(["Akfadou", "Alta", "Colorful", "El Bey", "Florenca", "Granada", "Hawai", "Heritage", "Hilms", "Indonessia", "Jasmin", "Loire", "Louvre", "Niagara", "Oslo", "Oxyde", "Panama", "Relax", "Tahiti"]);
-    expect(names("30x30")).toEqual(["Alice", "Arabesque", "Augusta", "Berlin", "Cortoba", "Florenca", "Froisse", "Hydraulico", "Mosaïque", "Moza", "Naples", "Pampei", "Patch", "Sable", "Tatami", "Timgad", "Timimoune"]);
+    expect(names("30x30")).toEqual(["Alice", "Arabesque", "Augusta", "Berlin", "Cortoba", "Florenca", "Froisse", "Hydraulico", "Mosaïque", "Moza", "Naples", "Pompei", "Patch", "Sable", "Tatami", "Timgad", "Timimoune"]);
     expect(products).toHaveLength(65);
   });
 
   it("removes the five requested models from browsing and their pages", () => {
-    for (const name of ["Beton", "Caladan", "Pompei", "Senzia", "Stone"]) {
+    for (const name of ["Beton", "Caladan", "Pampei", "Senzia", "Stone"]) {
       expect(products.some((p) => p.name === name)).toBe(false);
       expect(productBySlug(name.toLowerCase())).toBeUndefined();
     }
@@ -87,6 +87,14 @@ describe("photos du catalogue", () => {
   it("a model with room photos only has no thumbnail", () => {
     expect(byId("30x30/Hydraulico").ambiances.length).toBeGreaterThan(0);
     expect(thumbnail(byId("30x30/Hydraulico"))).toBeUndefined();
+  });
+
+  it("restores Pompei with its two tiles, three room shots and thumbnail", () => {
+    const pompei = productBySlug("pompei")!;
+    expect(pompei.name).toBe("Pompei");
+    expect(pompei.tiles.map(file)).toEqual(["pompei-01.jpg", "pompei-02.jpg"]);
+    expect(pompei.ambiances.map(file)).toEqual(["amb-pompei-b.jpg", "pompei-03.jpg", "pompei-04.jpg"]);
+    expect(file(thumbnail(pompei))).toBe("pompei-01.jpg");
   });
 
   it("Casbah shows its 8 tiles grouped by colour, plain marron first, and its room photos apart", () => {

@@ -71,7 +71,7 @@ export function Tile3D({ photo, format, name, className, onOpen }: { photo: Phot
         tabIndex={0}
         aria-label={`Vue 3D du carreau ${name}. Survolez pour le faire tourner, cliquez pour agrandir.`}
         data-testid="tile-3d"
-        className="flex aspect-square w-full cursor-zoom-in touch-pan-y select-none items-center justify-center bg-background [perspective:1100px]"
+        className="flex aspect-[4/3] w-full cursor-zoom-in touch-pan-y select-none items-start justify-center pb-12 pt-6 bg-background [perspective:1100px]"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -83,7 +83,7 @@ export function Tile3D({ photo, format, name, className, onOpen }: { photo: Phot
         <div
           data-testid="tile-3d-slab"
           className={cn("relative ease-out", mode === "hover" ? "transition-transform duration-100" : mode === "rest" && "transition-transform duration-500")}
-          style={{ width: `${box.widthPct * 0.82}%`, height: `${box.heightPct * 0.82}%`, transformStyle: "preserve-3d", transform: `rotateX(${angle.x}deg) rotateY(${angle.y}deg)` }}
+          style={{ width: `${box.widthPct * 0.82}%`, aspectRatio: `${box.widthPct} / ${box.heightPct}`, transformStyle: "preserve-3d", transform: `rotateX(${angle.x}deg) rotateY(${angle.y}deg)` }}
         >
           {Array.from({ length: layers }, (_, i) => (
             <div key={i} aria-hidden="true" className="absolute inset-0 bg-terracotta" style={{ clipPath, transform: `translateZ(${-(i + 1) * LAYER_GAP}px)`, filter: `brightness(${0.62 + (i % 2) * 0.05})` }} />

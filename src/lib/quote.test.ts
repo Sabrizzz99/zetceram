@@ -25,6 +25,9 @@ describe("demande de devis", () => {
     expect(quoteSchema.safeParse({ ...visitor, wilaya: "" }).success).toBe(false);
     expect(quoteSchema.safeParse({ ...visitor, phone: "" }).success).toBe(false);
   });
+  it("refuse les demandes d’échantillon", () => {
+    expect(quoteSchema.safeParse({ ...valid, requestType: "echantillon" }).success).toBe(false);
+  });
   it("propose les 58 wilayas", () => {
     expect(new Set(wilayas).size).toBe(58);
   });
@@ -45,8 +48,7 @@ describe("données commerciales", () => {
 
 describe("e-mail au propriétaire", () => {
   const base = { name: "Amine", company: "Bâti Sud", jobTitle: "", phone: "0555 12 34 56", email: "amine@example.com", wilaya: "Alger", commune: "", projectType: "Villa / résidence", surfaceM2: "", products: "Akfadou · Hexagonal 29 × 33 cm", timeline: "", message: "" } as const;
-  it("part pour une demande d’échantillon et de fiche technique", () => {
-    expect(ownerNotice(quoteSchema.parse({ ...base, requestType: "echantillon" }))?.subject).toContain("échantillon");
+  it("part pour une demande de fiche technique", () => {
     const sheet = ownerNotice(quoteSchema.parse({ ...base, requestType: "fiche-technique" }));
     expect(sheet?.subject).toContain("fiche technique");
     expect(sheet?.text).toContain("Produits : Akfadou · Hexagonal 29 × 33 cm");

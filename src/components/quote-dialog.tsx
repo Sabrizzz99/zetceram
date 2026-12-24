@@ -34,7 +34,6 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
 
 const intros: Record<RequestType, string> = {
   devis: "Décrivez votre projet : notre équipe commerciale vous répond avec une proposition adaptée à vos volumes.",
-  echantillon: "Indiquez les modèles souhaités : nous revenons vers vous pour l’envoi des échantillons.",
   "fiche-technique": "Indiquez les modèles concernés : nous vous transmettons la fiche technique correspondante.",
   disponibilite: "Indiquez le modèle recherché et votre wilaya : nous vérifions sa disponibilité auprès du grossiste ou du détaillant le plus proche de chez vous.",
 };

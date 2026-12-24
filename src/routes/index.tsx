@@ -5,7 +5,6 @@ import { ArrowRight, Building2, ChevronLeft, ChevronRight, Home, Pause, Play, Ru
 import { Button } from "../components/ui/button";
 import { Picture } from "../components/picture";
 import { SiteFooter, SiteHeader } from "../components/site-chrome";
-import { useQuote } from "../components/quote-dialog";
 import { AvailabilityButton } from "../components/availability-button";
 import { proofs } from "../lib/business";
 import { ProductCard } from "../components/product-card";
@@ -59,7 +58,7 @@ const motifs = ["15x30/Zellige", "15x30/Andalous", "30x30/Arabesque", "30x30/Tim
 
 const audiences = [
   { icon: Home, title: "Particuliers", benefit: "Vous construisez ou rénovez ? Indiquez le modèle et votre wilaya : nous vérifions sa disponibilité chez le revendeur le plus proche.", action: "Vérifier la disponibilité", request: null },
-  { icon: Ruler, title: "Architectes et décorateurs", benefit: "Des motifs et des formats documentés, avec des échantillons pour valider vos choix avec vos clients.", action: "Demander des échantillons", request: { type: "echantillon" } },
+  { icon: Ruler, title: "Architectes et décorateurs", benefit: "Des motifs et des formats documentés pour accompagner vos choix avec vos clients.", action: "Vérifier la disponibilité", request: null },
   { icon: Building2, title: "Entreprises et promoteurs", benefit: "Indiquez vos modèles et vos surfaces : nous vous orientons vers le grossiste de votre région.", action: "Vérifier la disponibilité", request: null },
   { icon: Store, title: "Grossistes et détaillants", benefit: `Un catalogue de ${products.length} modèles à proposer à vos clients, avec des conditions établies selon vos volumes.`, action: "Nous écrire", request: null },
 ] as const;
@@ -78,7 +77,6 @@ function Index() {
   const [playing, setPlaying] = useState(false);
   const [hovered, setHovered] = useState(false);
   const touchX = useRef<number | null>(null);
-  const openQuote = useQuote();
   const count = heroSlides.length;
   const go = (step: number) => setSlide((value) => (value + step + count) % count);
 
@@ -235,7 +233,7 @@ function Index() {
                 <a.icon className="text-cobalt" size={26} strokeWidth={1.5} aria-hidden="true" />
                 <h3 className="mt-5 text-2xl leading-snug">{a.title}</h3>
                 <p className="mt-3 flex-1 text-base leading-relaxed text-foreground/75">{a.benefit}</p>
-                {a.request ? <Button variant="outline" size="sm" className="mt-6 self-start" onClick={() => openQuote(a.request)}>{a.action}</Button> : <AvailabilityButton variant="outline" size="sm" className="mt-6 self-start">{a.action}</AvailabilityButton>}
+                <AvailabilityButton variant="outline" size="sm" className="mt-6 self-start">{a.action}</AvailabilityButton>
               </li>
             ))}
           </ul>

@@ -71,7 +71,7 @@ export const catalogue: Record<FormatId, string[]> = {
   "28x45": ["Ankara", "Britania", "Dorga", "Etoile", "Gazelle", "Hexa", "Maria", "Nedjma", "Oran", "Ramos"],
   "15x30": ["Andalous", "Antalia", "Babel", "Bizerte", "Carthage", "Casbah", "Chardon", "Chems", "Eclips", "Hammamet", "Kamar", "Plaza", "Senia", "Sfax", "Siirt", "Tavira", "Tlemcene", "Wejda", "Zellige"],
   "hex-29x33": ["Akfadou", "Alta", "Colorful", "El Bey", "Florenca", "Granada", "Hawai", "Heritage", "Hilms", "Indonessia", "Jasmin", "Loire", "Louvre", "Niagara", "Oslo", "Oxyde", "Panama", "Relax", "Tahiti"],
-  "30x30": ["Alice", "Arabesque", "Augusta", "Berlin", "Cortoba", "Florenca", "Froisse", "Hydraulico", "Mosaïque", "Moza", "Naples", "Pampei", "Patch", "Sable", "Tatami", "Timgad", "Timimoune"],
+  "30x30": ["Alice", "Arabesque", "Augusta", "Berlin", "Cortoba", "Florenca", "Froisse", "Hydraulico", "Mosaïque", "Moza", "Naples", "Pompei", "Patch", "Sable", "Tatami", "Timgad", "Timimoune"],
 };
 
 export type Photo = {

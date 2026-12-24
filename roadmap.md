@@ -42,3 +42,5 @@
 - [x] Refonte visuelle (déc. 2026) : palette officielle (bleu #30327A, jaune #EED819, bleu clair, terre cuite, ivoire), Playfair Display et Manrope, accueil (collections, patrimoine, inspirations, réseau), filtres avec compteurs, fiche produit, pied de page
 
 - [x] Reprise ciblée : deux photos El Bey dans Inspirations, Casbah (10 images, fiche), retrait de cinq modèles et compteurs ; conserver le design, ne pas publier.
+
+- [ ] Correction ciblée : rétablir Pompei et ses liens, retirer Pampei, rapprocher les visuels et supprimer la mention sous les ambiances, retirer toutes les demandes d’échantillon ; ne pas publier.

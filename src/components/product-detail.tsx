@@ -78,7 +78,7 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
       </div>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-12">
-        <div className="grid min-w-0 content-start gap-8">
+        <div className="grid min-w-0 content-start gap-4">
           {room && (
             <section aria-label="Mises en situation">
               <button
@@ -107,7 +107,6 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
                   ))}
                 </ul>
               )}
-              <p className="mt-2 text-xs text-muted-foreground">Mise en situation, pas une réalisation.</p>
             </section>
           )}
 
@@ -168,7 +167,6 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Nos carreaux sont vendus par notre réseau de grossistes et de détaillants : nous vérifions la disponibilité près de chez vous.</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <AvailabilityButton product={interest} size="lg" className="sm:col-span-2">Vérifier la disponibilité</AvailabilityButton>
-              <Button variant="outline" onClick={() => openQuote({ type: "echantillon", products: interest })}>Demander un échantillon</Button>
               {sheet.datasheetUrl ? (
                 <Button variant="outline" asChild><a href={sheet.datasheetUrl} download><Download size={16} /> Télécharger la fiche technique</a></Button>
               ) : (

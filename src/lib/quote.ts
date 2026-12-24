@@ -1,11 +1,10 @@
 import { z } from "zod";
 
-export const requestTypes = ["devis", "echantillon", "fiche-technique", "disponibilite"] as const;
+export const requestTypes = ["devis", "fiche-technique", "disponibilite"] as const;
 export type RequestType = (typeof requestTypes)[number];
 
 export const requestTitles: Record<RequestType, string> = {
   devis: "Demander un devis",
-  echantillon: "Demander un échantillon",
   "fiche-technique": "Demander la fiche technique",
   disponibilite: "Vérifier la disponibilité",
 };
@@ -55,11 +54,10 @@ export type QuoteInput = z.input<typeof quoteSchema>;
 export type QuoteRequest = z.output<typeof quoteSchema>;
 
 const noticeSubjects: Partial<Record<RequestType, string>> = {
-  echantillon: "Nouvelle demande d’échantillon — ZET CERAM",
   "fiche-technique": "Nouvelle demande de fiche technique — ZET CERAM",
 };
 
-/** The e-mail sent to the owner for a request: only sample and technical-sheet requests get one. */
+/** The e-mail sent to the owner for a request: only technical-sheet requests get one. */
 export function ownerNotice(r: QuoteRequest): { subject: string; text: string } | null {
   const subject = noticeSubjects[r.requestType];
   if (!subject) return null;

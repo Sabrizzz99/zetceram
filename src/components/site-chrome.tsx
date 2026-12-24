@@ -6,7 +6,6 @@ import { formatIds, formats } from "../lib/products";
 import { AvailabilityButton } from "./availability-button";
 import { Button } from "./ui/button";
 import { BrandLogo } from "./brand-logo";
-import { useQuote } from "./quote-dialog";
 
 const navItems = [
   { label: "Accueil", to: "/" },
@@ -50,7 +49,6 @@ const footerHeading = "eyebrow text-sun";
 const footerLink = "underline-offset-4 transition-colors duration-150 hover:text-sun hover:underline";
 
 export function SiteFooter() {
-  const openQuote = useQuote();
   const whatsapp = availabilityLink();
   const details = [
     contact.address && { label: "Adresse", node: <span className="whitespace-pre-line">{contact.address}</span> },
@@ -69,7 +67,6 @@ export function SiteFooter() {
           </div>
           <div className="grid shrink-0 gap-3 sm:justify-items-end">
             <AvailabilityButton size="lg" />
-            <Button variant="outline" size="lg" onClick={() => openQuote({ type: "echantillon" })}>Demander un échantillon</Button>
           </div>
         </div>
       </section>
@@ -104,7 +101,6 @@ export function SiteFooter() {
             <ul className="mt-5 grid gap-3 text-sm">
               {navItems.map((item) => <li key={item.label}><Link to={item.to} className={footerLink}>{item.label}</Link></li>)}
               {whatsapp && <li><a href={whatsapp} target="_blank" rel="noopener noreferrer" className={footerLink}>Vérifier la disponibilité sur WhatsApp</a></li>}
-              <li><button type="button" onClick={() => openQuote({ type: "echantillon" })} className={footerLink}>Demander un échantillon</button></li>
             </ul>
           </div>
         </div>
