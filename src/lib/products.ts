@@ -71,7 +71,7 @@ export const catalogue: Record<FormatId, string[]> = {
   "28x45": ["Ankara", "Britania", "Dorga", "Etoile", "Gazelle", "Hexa", "Maria", "Nedjma", "Oran", "Ramos"],
   "15x30": ["Andalous", "Antalia", "Babel", "Bizerte", "Carthage", "Casbah", "Chardon", "Chems", "Eclips", "Hammamet", "Kamar", "Plaza", "Senia", "Sfax", "Siirt", "Tavira", "Tlemcene", "Wejda", "Zellige"],
   "hex-29x33": ["Akfadou", "Alta", "Colorful", "El Bey", "Florenca", "Granada", "Hawai", "Heritage", "Hilms", "Indonessia", "Jasmin", "Loire", "Louvre", "Niagara", "Oslo", "Oxyde", "Panama", "Relax", "Tahiti"],
-  "30x30": ["Alice", "Arabesque", "Augusta", "Berlin", "Beton", "Caladan", "Cortoba", "Florenca", "Froisse", "Hydraulico", "Mosaïque", "Moza", "Naples", "Pampei", "Patch", "Pompei", "Sable", "Senzia", "Stone", "Tatami", "Timgad", "Timimoune"],
+  "30x30": ["Alice", "Arabesque", "Augusta", "Berlin", "Cortoba", "Florenca", "Froisse", "Hydraulico", "Mosaïque", "Moza", "Naples", "Pampei", "Patch", "Sable", "Tatami", "Timgad", "Timimoune"],
 };
 
 export type Photo = {
@@ -127,11 +127,16 @@ function photosOf(format: FormatId, name: string, kind: "tiles" | "ambiances"): 
  * Hexagonal 29 × 33 photos live flat in src/assets/hexa/, under their original names:
  * <model>-uni[-N], <model>-deco[-N] (tile shots) and <model>-amb-N (room shots),
  * with an optional colour before the kind, e.g. "tahiti-gris-clair-deco-1".
+ * A model of another format delivered the same way lives here too: <model>-<colour>-uni,
+ * <model>-<colour>-bande (border tile) and <model>-amb-<colour>, e.g. "casbah-marron-bande".
  */
 const hexaFiles = import.meta.glob<string>("../assets/hexa/*.asset.json", { eager: true, import: "url" });
 const hexaSizes: Record<string, number[]> = hexaDimensions;
 const HEXA_DIR = "../assets/hexa/";
-const HEXA_KINDS = { uni: "Uni", deco: "Décor", amb: "Ambiance" } as const;
+const HEXA_KINDS = { uni: "Uni", deco: "Décor", bande: "Frise", amb: "Ambiance" } as const;
+/** Models whose tiles are grouped by colour, in the owner's colour order, instead of plain tiles first. */
+const COLOUR_GROUPS: Record<string, string[]> = { casbah: ["Marron", "Cotto", "Gold", "Vert"] };
+const colourName = (words: string) => words.split("-").filter(Boolean).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ").replace("Fonce", "Foncé");
 
 export type HexaVisual = { kind: "tiles" | "ambiances"; label: string; /** Sort key: plain tiles first, then decors. */ order: string };
 
@@ -139,12 +144,18 @@ export type HexaVisual = { kind: "tiles" | "ambiances"; label: string; /** Sort 
 export function hexaVisual(fileName: string, slug: string): HexaVisual | null {
   const stem = fileName.replace(/\.[a-z]+$/i, "");
   if (!stem.startsWith(`${slug}-`)) return null;
-  const m = /^(?:(.+)-)?(uni|deco|amb)(?:-(\d+))?$/.exec(stem.slice(slug.length + 1));
+  const m = /^(?:(.+)-)?(uni|deco|bande|amb)(?:-(\d+|[a-z-]+))?$/.exec(stem.slice(slug.length + 1));
   if (!m) return null;
   const type = m[2] as keyof typeof HEXA_KINDS;
-  const colour = (m[1] ?? "").split("-").filter(Boolean).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ").replace("Fonce", "Foncé");
-  const label = [HEXA_KINDS[type], m[3], colour && `· ${colour}`].filter(Boolean).join(" ");
-  return { kind: type === "amb" ? "ambiances" : "tiles", label, order: `${type === "uni" ? 0 : 1}-${colour}-${(m[3] ?? "0").padStart(3, "0")}` };
+  const tail = m[3] ?? "";
+  const number = /^\d+$/.test(tail) ? tail : "";
+  if (tail && !number && type !== "amb") return null;
+  const colour = colourName(m[1] ?? (number ? "" : tail));
+  const label = [HEXA_KINDS[type], number, colour && `· ${colour}`].filter(Boolean).join(" ");
+  const groups = COLOUR_GROUPS[slug];
+  const rank = type === "uni" ? 0 : 1;
+  const group = groups ? `${Math.max(groups.indexOf(colour), 0) + (groups.includes(colour) ? 0 : groups.length)}-${rank}` : `${rank}-${colour}`;
+  return { kind: type === "amb" ? "ambiances" : "tiles", label, order: `${group}-${(number || "0").padStart(3, "0")}` };
 }
 
 function hexaPhotosOf(name: string, kind: "tiles" | "ambiances"): Photo[] {
@@ -191,7 +202,9 @@ export function productSlug(format: FormatId, name: string): string {
 export const products: Product[] = formatIds.flatMap((format) =>
   catalogue[format].map((name) => {
     const id = `${format}/${name}`;
-    const hexa = (kind: "tiles" | "ambiances") => (format === "hex-29x33" ? hexaPhotosOf(name, kind) : []);
+    // A name shared by two formats keeps its flat photos for the hexagonal model.
+    const flat = format === "hex-29x33" || (format === "15x30" && name === "Casbah");
+    const hexa = (kind: "tiles" | "ambiances") => (flat ? hexaPhotosOf(name, kind) : []);
     const tiles = [...photosOf(format, name, "tiles"), ...hexa("tiles")];
     const cover = tiles.length === 0 ? hexa("ambiances")[0] : undefined;
     return { id, slug: productSlug(format, name), name, format, tiles, ambiances: [...photosOf(format, name, "ambiances"), ...hexa("ambiances"), ...(extraAmbiances[id] ?? [])], ...(cover ? { cover } : {}) };
@@ -271,7 +284,9 @@ export function describe(p: Product, finish = ""): [string, string] {
   const spec = formats[p.format];
   const kind = { Hexagonal: "un carreau hexagonal", Carré: "un carreau carré", Rectangulaire: "une faïence rectangulaire" }[spec.shape];
   const colours = coloursOf(p).map((c) => c.toLowerCase());
-  const tint = colours.length === 0 ? "" : colours.length === 1 ? `, dans une teinte ${colours[0]}` : `, dans les teintes ${colours.slice(0, -1).join(", ")} et ${colours[colours.length - 1]}`;
+  // Named colourways (Casbah) are "coloris"; light/dark variants stay "teintes".
+  const word = COLOUR_GROUPS[modelSlug(p.name)] ? ["un coloris", "les coloris"] : ["une teinte", "les teintes"];
+  const tint = colours.length === 0 ? "" : colours.length === 1 ? `, dans ${word[0]} ${colours[0]}` : `, dans ${word[1]} ${colours.slice(0, -1).join(", ")} et ${colours[colours.length - 1]}`;
   const thickness = thicknessLabel(p.format);
   const where = spec.destinations.length > 1 ? "de sol et de mur" : spec.destinations[0] === "Sol" ? "de sol" : "de mur";
   const setting = spec.setting ? `, en ${spec.setting.toLowerCase()}` : "";

@@ -19,7 +19,7 @@
 - [x] Vitrine B2B — bouton « Demander un devis » (en-tête + bas de page) et formulaire de devis enregistré
 - [x] Vitrine B2B — fiche produit : caractéristiques techniques, « fiche technique », « Demander un échantillon »
 - [x] Vitrine B2B — bouton WhatsApp flottant et pied de page (coordonnées, horaires, liens)
-- [ ] En attente du client : coordonnées commerciales, horaires, capacité de production, valeurs techniques (antidérapant, résistance, entretien, m² par boîte et par palette), PDF des fiches techniques ; photos manquantes (tuiles Casbah, Eclips, Hydraulico ; 17 modèles sans photo) ; modèle de la photo « amb-arabesque-amb »
+- [ ] En attente du client : coordonnées commerciales, horaires, capacité de production, valeurs techniques (antidérapant, résistance, entretien, m² par boîte et par palette), PDF des fiches techniques ; photos manquantes (tuiles Eclips, Hydraulico ; autres modèles sans photo) ; modèle de la photo « amb-arabesque-amb »
 
 - [x] Accueil B2B2C : plus aucune mention de livraison, réseau de grossistes et détaillants, demande « Vérifier la disponibilité » (accueil, en-tête, bas de page, fiche produit)
 - [x] Héros : voile limité à la bande du logo et du menu, texte dans un encadré lisible
@@ -40,3 +40,5 @@
 - [x] Inspirations : uniquement des photos réelles (2 photos Pompei restaurant), galerie, filtres par lieu, étiquettes, visionneuse, fichier de données unique
 
 - [x] Refonte visuelle (déc. 2026) : palette officielle (bleu #30327A, jaune #EED819, bleu clair, terre cuite, ivoire), Playfair Display et Manrope, accueil (collections, patrimoine, inspirations, réseau), filtres avec compteurs, fiche produit, pied de page
+
+- [x] Reprise ciblée : deux photos El Bey dans Inspirations, Casbah (10 images, fiche), retrait de cinq modèles et compteurs ; conserver le design, ne pas publier.

@@ -25,6 +25,8 @@ export type InspirationEntry = {
 export const inspirationEntries: InspirationEntry[] = [
   { image: "pompei-restaurant-mur.jpg", place: "Restaurant", model: "Pompei", format: "30x30", width: 1800, height: 829 },
   { image: "pompei-restaurant-sol.jpg", place: "Restaurant", model: "Pompei", format: "30x30", width: 1182, height: 1380 },
+  { image: "elbey-restaurant-cuisine-1.jpg", place: "Restaurant", model: "El Bey", format: "hex-29x33", width: 1800, height: 832 },
+  { image: "elbey-restaurant-cuisine-2.jpg", place: "Restaurant", model: "El Bey", format: "hex-29x33", width: 832, height: 1800 },
 ];
 
 const files = import.meta.glob<string>("../assets/inspirations/*.asset.json", { eager: true, import: "url" });

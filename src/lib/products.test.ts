@@ -38,15 +38,23 @@ describe("catalogue réel", () => {
     expect(sorted.slice(0, 6).map((p) => p.name)).toEqual(["Akfadou", "Alice", "Alta", "Andalous", "Ankara", "Antalia"]);
     expect(sorted.slice(-1).map((p) => p.name)).toEqual(["Zellige"]);
     expect(sorted.filter((p) => p.name === "Florenca")).toHaveLength(2);
-    expect(sorted).toHaveLength(70);
+    expect(sorted).toHaveLength(65);
     expect(products).toEqual(original);
   });
   it("lists exactly the official models per family", () => {
     expect(names("28x45")).toEqual(["Ankara", "Britania", "Dorga", "Etoile", "Gazelle", "Hexa", "Maria", "Nedjma", "Oran", "Ramos"]);
     expect(names("15x30")).toEqual(["Andalous", "Antalia", "Babel", "Bizerte", "Carthage", "Casbah", "Chardon", "Chems", "Eclips", "Hammamet", "Kamar", "Plaza", "Senia", "Sfax", "Siirt", "Tavira", "Tlemcene", "Wejda", "Zellige"]);
     expect(names("hex-29x33")).toEqual(["Akfadou", "Alta", "Colorful", "El Bey", "Florenca", "Granada", "Hawai", "Heritage", "Hilms", "Indonessia", "Jasmin", "Loire", "Louvre", "Niagara", "Oslo", "Oxyde", "Panama", "Relax", "Tahiti"]);
-    expect(names("30x30")).toEqual(["Alice", "Arabesque", "Augusta", "Berlin", "Beton", "Caladan", "Cortoba", "Florenca", "Froisse", "Hydraulico", "Mosaïque", "Moza", "Naples", "Pampei", "Patch", "Pompei", "Sable", "Senzia", "Stone", "Tatami", "Timgad", "Timimoune"]);
-    expect(products).toHaveLength(70);
+    expect(names("30x30")).toEqual(["Alice", "Arabesque", "Augusta", "Berlin", "Cortoba", "Florenca", "Froisse", "Hydraulico", "Mosaïque", "Moza", "Naples", "Pampei", "Patch", "Sable", "Tatami", "Timgad", "Timimoune"]);
+    expect(products).toHaveLength(65);
+  });
+
+  it("removes the five requested models from browsing and their pages", () => {
+    for (const name of ["Beton", "Caladan", "Pompei", "Senzia", "Stone"]) {
+      expect(products.some((p) => p.name === name)).toBe(false);
+      expect(productBySlug(name.toLowerCase())).toBeUndefined();
+    }
+    expect(names("30x30")).toHaveLength(17);
   });
 
   it("no product is named Sweet", () => {
@@ -77,8 +85,18 @@ describe("photos du catalogue", () => {
   });
 
   it("a model with room photos only has no thumbnail", () => {
-    expect(byId("15x30/Casbah").ambiances.length).toBeGreaterThan(0);
-    expect(thumbnail(byId("15x30/Casbah"))).toBeUndefined();
+    expect(byId("30x30/Hydraulico").ambiances.length).toBeGreaterThan(0);
+    expect(thumbnail(byId("30x30/Hydraulico"))).toBeUndefined();
+  });
+
+  it("Casbah shows its 8 tiles grouped by colour, plain marron first, and its room photos apart", () => {
+    const casbah = byId("15x30/Casbah");
+    expect(casbah.tiles.map((t) => t.label)).toEqual(["Uni · Marron", "Frise · Marron", "Uni · Cotto", "Frise · Cotto", "Uni · Gold", "Frise · Gold", "Uni · Vert", "Frise · Vert"]);
+    expect(file(thumbnail(casbah))).toBe("casbah-marron-uni.jpg");
+    expect(casbah.ambiances.map(file)).toEqual(expect.arrayContaining(["casbah-amb-gold.jpg", "casbah-amb-vert.jpg"]));
+    expect(casbah.tiles.map(file)).not.toContain("casbah-amb-gold.jpg");
+    expect(coloursOf(casbah)).toEqual(["Marron", "Cotto", "Gold", "Vert"]);
+    expect(describeProduct(casbah, "")).toEqual(["Casbah est une faïence rectangulaire au format 15 × 30 cm, dans les coloris marron, cotto, gold et vert.", "Convient aux revêtements de mur, en intérieur."]);
   });
 });
 
@@ -103,7 +121,7 @@ describe("filtres produits", () => {
 
   it("Sol keeps only 30 × 30 and hexagonal products", () => {
     const result = filterProducts(products, { ...none, destinations: ["Sol"] });
-    expect(result).toHaveLength(41);
+    expect(result).toHaveLength(36);
     expect(result.every((p) => p.format === "30x30" || p.format === "hex-29x33")).toBe(true);
   });
 

@@ -1,4 +1,4 @@
-import type { FormatId } from "./products";
+import { products, type FormatId } from "./products";
 
 /**
  * Commercial details supplied by ZET CERAM. Everything here is meant to be edited.
@@ -30,7 +30,7 @@ export function availabilityLink(product?: string, number: string = contact.what
 
 /** Proof band under the home hero. `value` is the highlighted figure; leave it empty when there is none. */
 export const proofs: { title: string; value: string; detail: string }[] = [
-  { title: "Catalogue", value: "63 modèles", detail: "Quatre formats, pour le sol et pour le mur." },
+  { title: "Catalogue", value: `${products.length} modèles`, detail: "Quatre formats, pour le sol et pour le mur." },
   { title: "Réseau de distribution", value: "", detail: "Nos carreaux sont vendus par des grossistes et des détaillants." },
   { title: "Disponibilité", value: "", detail: "Vérifiée auprès du revendeur le plus proche de chez vous." },
   { title: "Échantillons", value: "", detail: "Pour valider teintes et motifs avant de choisir." },

@@ -9,10 +9,12 @@ describe("inspirations", () => {
     expect(inspirationLabel({ place: "Restaurant", model: "Pompei", format: "30x30" })).toBe("Restaurant · Pompei 30 × 30 cm");
   });
 
-  it("the page holds the two Pompei restaurant photos", () => {
+  it("the page keeps Pompei and adds the two El Bey restaurant photos", () => {
     expect(inspirationEntries.map((e) => [e.image, e.place, e.model, e.format])).toEqual([
       ["pompei-restaurant-mur.jpg", "Restaurant", "Pompei", "30x30"],
       ["pompei-restaurant-sol.jpg", "Restaurant", "Pompei", "30x30"],
+      ["elbey-restaurant-cuisine-1.jpg", "Restaurant", "El Bey", "hex-29x33"],
+      ["elbey-restaurant-cuisine-2.jpg", "Restaurant", "El Bey", "hex-29x33"],
     ]);
   });
 
@@ -30,12 +32,21 @@ describe("inspirations", () => {
   });
 
   it("the label links to the model page only when the catalogue has that model in that format", () => {
-    const [known] = buildInspirations([entry({})], url("a.jpg"));
-    expect(known?.productSlug).toBe("pompei");
+    const [known] = buildInspirations([entry({ model: "El Bey", format: "hex-29x33" })], url("a.jpg"));
+    expect(known?.productSlug).toBe("el-bey");
     const [unknown] = buildInspirations([entry({ model: "Inconnu" })], url("a.jpg"));
     expect(unknown?.productSlug).toBeNull();
     const [wrongFormat] = buildInspirations([entry({ format: "15x30" })], url("a.jpg"));
     expect(wrongFormat?.productSlug).toBeNull();
+  });
+
+  it("keeps both Pompei photos with unlinked labels after removing the model", () => {
+    const entries = inspirationEntries.filter((e) => e.model === "Pompei");
+    const urls = Object.assign({}, ...entries.map((e) => url(e.image)));
+    const list = buildInspirations(entries, urls);
+    expect(list).toHaveLength(2);
+    expect(list.map((i) => i.label)).toEqual(["Restaurant · Pompei 30 × 30 cm", "Restaurant · Pompei 30 × 30 cm"]);
+    expect(list.map((i) => i.productSlug)).toEqual([null, null]);
   });
 
   it("an entry without its photo is left out", () => {

@@ -1,3 +1,4 @@
+import collectionFloorPhoto from "../assets/catalogue/30x30/pompei/ambiances/amb-pompei-b.jpg.asset.json";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Building2, ChevronLeft, ChevronRight, Home, Pause, Play, Ruler, Store } from "lucide-react";
@@ -48,7 +49,7 @@ const collections = formatIds.map((format) => ({
   use: [destinationLabel(format), formats[format].setting].filter(Boolean).join(" · "),
   count: visibleProducts({ format: [format] }).length,
   model: collectionCovers[format],
-  photo: ambianceOf(`${format}/${collectionCovers[format]}`),
+  photo: format === "30x30" ? { url: collectionFloorPhoto.url, width: 1200, height: 630, label: "B" } : ambianceOf(`${format}/${collectionCovers[format]}`),
 }));
 
 /** Models with traditional patterns shown on the home page; only those that have a tile photo. */
@@ -60,7 +61,7 @@ const audiences = [
   { icon: Home, title: "Particuliers", benefit: "Vous construisez ou rénovez ? Indiquez le modèle et votre wilaya : nous vérifions sa disponibilité chez le revendeur le plus proche.", action: "Vérifier la disponibilité", request: null },
   { icon: Ruler, title: "Architectes et décorateurs", benefit: "Des motifs et des formats documentés, avec des échantillons pour valider vos choix avec vos clients.", action: "Demander des échantillons", request: { type: "echantillon" } },
   { icon: Building2, title: "Entreprises et promoteurs", benefit: "Indiquez vos modèles et vos surfaces : nous vous orientons vers le grossiste de votre région.", action: "Vérifier la disponibilité", request: null },
-  { icon: Store, title: "Grossistes et détaillants", benefit: "Un catalogue de 63 modèles à proposer à vos clients, avec des conditions établies selon vos volumes.", action: "Nous écrire", request: null },
+  { icon: Store, title: "Grossistes et détaillants", benefit: `Un catalogue de ${products.length} modèles à proposer à vos clients, avec des conditions établies selon vos volumes.`, action: "Nous écrire", request: null },
 ] as const;
 
 const steps = [
