@@ -43,4 +43,4 @@
 
 - [x] Reprise ciblée : deux photos El Bey dans Inspirations, Casbah (10 images, fiche), retrait de cinq modèles et compteurs ; conserver le design, ne pas publier.
 
-- [ ] Correction ciblée : rétablir Pompei et ses liens, retirer Pampei, rapprocher les visuels et supprimer la mention sous les ambiances, retirer toutes les demandes d’échantillon ; ne pas publier.
+- [x] Correction ciblée : rétablir Pompei et ses liens, retirer Pampei, rapprocher les visuels et supprimer la mention sous les ambiances, retirer toutes les demandes d’échantillon ; ne pas publier.
