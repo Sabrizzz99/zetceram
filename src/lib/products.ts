@@ -1,4 +1,3 @@
-import hydraulicoAsset from "../assets/hydraulico.jpg.asset.json";
 import dimensions from "../assets/catalogue/dimensions.json";
 import hexaDimensions from "../assets/hexa/dimensions.json";
 
@@ -204,7 +203,6 @@ function generatedOf(format: FormatId, name: string): Photo[] {
 
 /** Room shots that are not part of the catalogue folders. */
 const extraAmbiances: Record<string, Photo[]> = {
-  "30x30/Hydraulico": [{ url: hydraulicoAsset.url, width: 1600, height: 1200, label: "Réf. 01" }],
 };
 
 export type Product = {
