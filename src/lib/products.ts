@@ -233,7 +233,9 @@ export const products: Product[] = formatIds.flatMap((format) =>
     // A name shared by two formats keeps its flat photos for the hexagonal model.
     const flat = format === "hex-29x33" || (format === "15x30" && name === "Casbah");
     const hexa = (kind: "tiles" | "ambiances") => (flat ? hexaPhotosOf(name, kind) : []);
-    const tiles = [...photosOf(format, name, "tiles"), ...hexa("tiles")];
+    // Decorated tiles come first, so they are the model's main image; the rest keeps its order.
+    const isDecor = (p: Photo) => /d[ée]co/i.test(p.label);
+    const tiles = [...photosOf(format, name, "tiles"), ...hexa("tiles")].sort((a, b) => Number(isDecor(b)) - Number(isDecor(a)));
     const cover = tiles.length === 0 ? hexa("ambiances")[0] : undefined;
     return { id, slug: productSlug(format, name), name, format, tiles, ambiances: [...generatedOf(format, name), ...photosOf(format, name, "ambiances"), ...hexa("ambiances"), ...(extraAmbiances[id] ?? [])], ...(cover ? { cover } : {}) };
   }),
