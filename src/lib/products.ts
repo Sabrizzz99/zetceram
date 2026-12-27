@@ -103,7 +103,7 @@ const photoSizes: Record<string, number[]> = dimensions;
 const CATALOGUE_DIR = "../assets/catalogue/";
 
 export function modelSlug(name: string): string {
-  return name.normalize("NFKD").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
+  return name.normalize("NFKD").replace(/\p{M}+/gu, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
 }
 
 /** "etoile-bleu-bande.jpg" for model "etoile" gives "Bleu Bande"; "britania-01.jpg" gives "Réf. 01". */
