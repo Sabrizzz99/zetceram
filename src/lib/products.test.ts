@@ -38,15 +38,15 @@ describe("catalogue réel", () => {
     expect(sorted.slice(0, 6).map((p) => p.name)).toEqual(["Akfadou", "Alice", "Alta", "Andalous", "Ankara", "Antalia"]);
     expect(sorted.slice(-1).map((p) => p.name)).toEqual(["Zellige"]);
     expect(sorted.filter((p) => p.name === "Florenca")).toHaveLength(2);
-    expect(sorted).toHaveLength(65);
+    expect(sorted).toHaveLength(62);
     expect(products).toEqual(original);
   });
   it("lists exactly the official models per family", () => {
     expect(names("28x45")).toEqual(["Ankara", "Britania", "Dorga", "Etoile", "Gazelle", "Hexa", "Maria", "Nedjma", "Oran", "Ramos"]);
-    expect(names("15x30")).toEqual(["Andalous", "Antalia", "Babel", "Bizerte", "Carthage", "Casbah", "Chardon", "Chems", "Eclips", "Hammamet", "Kamar", "Plaza", "Senia", "Sfax", "Siirt", "Tavira", "Tlemcene", "Wejda", "Zellige"]);
-    expect(names("hex-29x33")).toEqual(["Akfadou", "Alta", "Colorful", "El Bey", "Florenca", "Granada", "Hawai", "Heritage", "Hilms", "Indonessia", "Jasmin", "Loire", "Louvre", "Niagara", "Oslo", "Oxyde", "Panama", "Relax", "Tahiti"]);
-    expect(names("30x30")).toEqual(["Alice", "Arabesque", "Augusta", "Berlin", "Cortoba", "Florenca", "Froisse", "Hydraulico", "Mosaïque", "Moza", "Naples", "Pompei", "Patch", "Sable", "Tatami", "Timgad", "Timimoune"]);
-    expect(products).toHaveLength(65);
+    expect(names("15x30")).toEqual(["Andalous", "Antalia", "Babel", "Bizerte", "Carthage", "Casbah", "Chardon", "Chems", "Hammamet", "Kamar", "Plaza", "Senia", "Sfax", "Siirt", "Tavira", "Tlemcene", "Wejda", "Zellige"]);
+    expect(names("hex-29x33")).toEqual(["Akfadou", "Alta", "Colorful", "El Bey", "Florenca", "Granada", "Hawai", "Heritage", "Hilms", "Indonessia", "Jasmin", "Loire", "Louvre", "Oslo", "Oxyde", "Panama", "Relax", "Tahiti"]);
+    expect(names("30x30")).toEqual(["Alice", "Arabesque", "Augusta", "Berlin", "Cortoba", "Florenca", "Froisse", "Hydraulico", "Mosaïque", "Moza", "Naples", "Pompei", "Sable", "Tatami", "Timgad", "Timimoune"]);
+    expect(products).toHaveLength(62);
   });
 
   it("removes the five requested models from browsing and their pages", () => {
@@ -54,7 +54,7 @@ describe("catalogue réel", () => {
       expect(products.some((p) => p.name === name)).toBe(false);
       expect(productBySlug(name.toLowerCase())).toBeUndefined();
     }
-    expect(names("30x30")).toHaveLength(17);
+    expect(names("30x30")).toHaveLength(16);
   });
 
   it("no product is named Sweet", () => {
@@ -84,9 +84,8 @@ describe("photos du catalogue", () => {
     expect(file(thumbnail(byId("30x30/Moza")))).toBe("moza-02.jpg");
   });
 
-  it("a model with room photos only has no thumbnail", () => {
-    expect(byId("30x30/Hydraulico").ambiances.length).toBeGreaterThan(0);
-    expect(thumbnail(byId("30x30/Hydraulico"))).toBeUndefined();
+  it("shows the two Hydraulico tiles", () => {
+    expect(byId("30x30/Hydraulico").tiles.map(file)).toEqual(["hydraulico-negro-deco.jpg", "hydraulico-negro-unie.jpg"]);
   });
 
   it("restores Pompei with its two tiles, three room shots and thumbnail", () => {
@@ -119,7 +118,7 @@ describe("filtres produits", () => {
 
   it("hexagonal models appear under Sol and under Mur", () => {
     for (const d of ["Sol", "Mur"] as const) {
-      expect(filterProducts(products, { ...none, destinations: [d] }).filter((p) => p.format === "hex-29x33")).toHaveLength(19);
+      expect(filterProducts(products, { ...none, destinations: [d] }).filter((p) => p.format === "hex-29x33")).toHaveLength(18);
     }
   });
 
@@ -129,13 +128,13 @@ describe("filtres produits", () => {
 
   it("Sol keeps only 30 × 30 and hexagonal products", () => {
     const result = filterProducts(products, { ...none, destinations: ["Sol"] });
-    expect(result).toHaveLength(36);
+    expect(result).toHaveLength(34);
     expect(result.every((p) => p.format === "30x30" || p.format === "hex-29x33")).toBe(true);
   });
 
-  it("combines groups: Mur + Hexagonal keeps only the 19 hexagonal models", () => {
+  it("combines groups: Mur + Hexagonal keeps only the 18 hexagonal models", () => {
     const result = filterProducts(products, { ...none, destinations: ["Mur"], shapes: ["Hexagonal"] });
-    expect(result).toHaveLength(19);
+    expect(result).toHaveLength(18);
     expect(result.every((p) => p.format === "hex-29x33")).toBe(true);
   });
 });
@@ -188,13 +187,6 @@ describe("compteur et fiche", () => {
     expect(byId("hex-29x33/Akfadou").ambiances.filter((a) => !a.generated).map(file)).toEqual(["akfadou-amb-1.jpg"]);
     expect(file(thumbnail(byId("hex-29x33/Alta")))).toBe("alta-deco-1.jpg");
     expect(file(thumbnail(byId("hex-29x33/Hawai")))).toBe("hawai-clair-uni.jpg");
-  });
-
-  it("a hexagonal model with room photos only uses its first room photo as main image", () => {
-    const niagara = byId("hex-29x33/Niagara");
-    expect(niagara.tiles).toEqual([]);
-    expect(file(niagara.cover)).toBe("niagara-amb-1.jpg");
-    expect(byId("15x30/Casbah").cover).toBeUndefined();
   });
 
   it("names variants from the file name", () => {
