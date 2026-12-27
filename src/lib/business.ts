@@ -54,5 +54,5 @@ export const technical: Record<FormatId, TechnicalSheet> = {
   "28x45": { ...emptySheet },
   "15x30": { ...emptySheet },
   "hex-29x33": { ...emptySheet },
-  "30x30": { ...emptySheet },
+  "30x30": { ...emptySheet, finish: "Mate" },
 };
