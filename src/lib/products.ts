@@ -93,7 +93,12 @@ export type Photo = {
  * Tile shots go in tiles/, room shots in ambiances/; files are ordered by name.
  * Their pixel sizes are listed in src/assets/catalogue/dimensions.json.
  */
-const photoFiles = import.meta.glob<string>("../assets/catalogue/*/*/*/*.asset.json", { eager: true, import: "url" });
+// A photo added straight to the repository is a plain .jpg beside the pointers; it is listed under the same kind of key.
+const rawPhotoFiles = import.meta.glob<string>("../assets/catalogue/*/*/*/*.jpg", { eager: true, import: "default" });
+const photoFiles: Record<string, string> = {
+  ...import.meta.glob<string>("../assets/catalogue/*/*/*/*.asset.json", { eager: true, import: "url" }),
+  ...Object.fromEntries(Object.entries(rawPhotoFiles).map(([path, url]) => [`${path}.asset.json`, url])),
+};
 const photoSizes: Record<string, number[]> = dimensions;
 const CATALOGUE_DIR = "../assets/catalogue/";
 
