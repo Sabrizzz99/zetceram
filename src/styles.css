@@ -199,6 +199,8 @@
   }
 }
 /* Small capital label above a title; the colour is set where it is used. */
+/* A tile resting just above the page: a thin terracotta edge, then a contact shadow and a soft cast one. */
+@utility tile-shadow { filter: drop-shadow(0 0.1875rem 0 var(--terracotta-deep)) drop-shadow(0 0.1875rem 0.1875rem rgb(0 0 0 / 0.22)) drop-shadow(0 0.75rem 0.875rem rgb(0 0 0 / 0.2)); }
 @utility eyebrow { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
 @utility animate-fade-in { animation: fade-in .2s ease-out both; }
 @utility animate-reveal { animation: reveal .7s ease-out both; }
