@@ -83,6 +83,8 @@ export type Photo = {
   label: string;
   /** The photo already shows the cut-out tile on white: show it whole, never cropped. */
   contain?: true;
+  /** AI-generated room illustration, not a photo of a real installation. */
+  generated?: true;
 };
 
 /**
@@ -174,6 +176,27 @@ function hexaPhotosOf(name: string, kind: "tiles" | "ambiances"): Photo[] {
     .map((x) => x.photo);
 }
 
+/**
+ * AI-generated room illustrations: src/assets/ambiances/<format>/<model-slug>[-colour].jpg
+ * (1152 x 864). They lead the model's room shots; the home page keeps to the delivered photos.
+ */
+const generatedFiles = import.meta.glob<string>("../assets/ambiances/*/*.jpg", { eager: true, import: "default" });
+
+function generatedOf(format: FormatId, name: string): Photo[] {
+  const slug = modelSlug(name);
+  const prefix = `../assets/ambiances/${format}/`;
+  return Object.keys(generatedFiles)
+    .filter((path) => path.startsWith(prefix))
+    .sort((x, y) => x.localeCompare(y, "en"))
+    .flatMap((path) => {
+      const stem = path.slice(prefix.length, -".jpg".length);
+      const url = generatedFiles[path];
+      if (!url || (stem !== slug && !stem.startsWith(`${slug}-`))) return [];
+      const colour = colourName(stem.slice(slug.length));
+      return [{ url, width: 1152, height: 864, label: colour ? `Ambiance · ${colour}` : "Ambiance", generated: true as const }];
+    });
+}
+
 /** Room shots that are not part of the catalogue folders. */
 const extraAmbiances: Record<string, Photo[]> = {
   "30x30/Hydraulico": [{ url: hydraulicoAsset.url, width: 1600, height: 1200, label: "Réf. 01" }],
@@ -207,7 +230,7 @@ export const products: Product[] = formatIds.flatMap((format) =>
     const hexa = (kind: "tiles" | "ambiances") => (flat ? hexaPhotosOf(name, kind) : []);
     const tiles = [...photosOf(format, name, "tiles"), ...hexa("tiles")];
     const cover = tiles.length === 0 ? hexa("ambiances")[0] : undefined;
-    return { id, slug: productSlug(format, name), name, format, tiles, ambiances: [...photosOf(format, name, "ambiances"), ...hexa("ambiances"), ...(extraAmbiances[id] ?? [])], ...(cover ? { cover } : {}) };
+    return { id, slug: productSlug(format, name), name, format, tiles, ambiances: [...generatedOf(format, name), ...photosOf(format, name, "ambiances"), ...hexa("ambiances"), ...(extraAmbiances[id] ?? [])], ...(cover ? { cover } : {}) };
   }),
 );
 
@@ -222,7 +245,9 @@ export function coloursOf(p: Pick<Product, "tiles">): string[] {
 
 /** A model's room shot by position, if it exists. */
 export function ambianceOf(id: string, index = 0): Photo | undefined {
-  return products.find((p) => p.id === id)?.ambiances[index];
+  const all = products.find((p) => p.id === id)?.ambiances ?? [];
+  const delivered = all.filter((a) => !a.generated);
+  return (delivered.length > 0 ? delivered : all)[index];
 }
 
 /** A model's tile shot by position, if it exists. */

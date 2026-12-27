@@ -185,7 +185,7 @@ describe("compteur et fiche", () => {
   it("a hexagonal model's main image is its plain tile, else its first decor", () => {
     expect(file(thumbnail(byId("hex-29x33/Akfadou")))).toBe("akfadou-uni.jpg");
     expect(byId("hex-29x33/Akfadou").tiles.map(file)).toEqual(["akfadou-uni.jpg", "akfadou-deco-1.jpg", "akfadou-deco-2.jpg", "akfadou-deco-3.jpg", "akfadou-deco-4.jpg"]);
-    expect(byId("hex-29x33/Akfadou").ambiances.map(file)).toEqual(["akfadou-amb-1.jpg"]);
+    expect(byId("hex-29x33/Akfadou").ambiances.filter((a) => !a.generated).map(file)).toEqual(["akfadou-amb-1.jpg"]);
     expect(file(thumbnail(byId("hex-29x33/Alta")))).toBe("alta-deco-1.jpg");
     expect(file(thumbnail(byId("hex-29x33/Hawai")))).toBe("hawai-clair-uni.jpg");
   });
