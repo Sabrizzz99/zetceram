@@ -1,3 +1,4 @@
+import nedjmaPorte from "../assets/ambiances-extra/nedjma-porte.jpg";
 import dimensions from "../assets/catalogue/dimensions.json";
 import hexaDimensions from "../assets/hexa/dimensions.json";
 
@@ -203,6 +204,7 @@ function generatedOf(format: FormatId, name: string): Photo[] {
 
 /** Room shots that are not part of the catalogue folders. */
 const extraAmbiances: Record<string, Photo[]> = {
+  "28x45/Nedjma": [{ url: nedjmaPorte, width: 1152, height: 864, label: "Ambiance", generated: true as const }],
 };
 
 export type Product = {
