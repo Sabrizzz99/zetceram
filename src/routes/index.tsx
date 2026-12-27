@@ -1,4 +1,3 @@
-import collectionFloorPhoto from "../assets/catalogue/30x30/pompei/ambiances/amb-pompei-b.jpg.asset.json";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Building2, ChevronLeft, ChevronRight, Home, Pause, Play, Ruler, Store } from "lucide-react";
@@ -43,14 +42,14 @@ const teasers = [
 const maisonImage = ambianceOf("15x30/Casbah", 1);
 
 /** The four official formats, each shown with a room shot of one of its models. */
-const collectionCovers: Record<FormatId, string> = { "28x45": "Britania", "15x30": "Zellige", "hex-29x33": "Heritage", "30x30": "Pompei" };
+const collectionCovers: Record<FormatId, string> = { "28x45": "Nedjma", "15x30": "Senia", "hex-29x33": "El Bey", "30x30": "Tatami" };
 const collections = formatIds.map((format) => ({
   format,
   title: formats[format].family,
   use: [destinationLabel(format), formats[format].setting].filter(Boolean).join(" · "),
   count: visibleProducts({ format: [format] }).length,
   model: collectionCovers[format],
-  photo: format === "30x30" ? { url: collectionFloorPhoto.url, width: 1200, height: 630, label: "B" } : ambianceOf(`${format}/${collectionCovers[format]}`),
+  photo: generatedRoom(`${format}/${collectionCovers[format]}`),
 }));
 
 /** Models with traditional patterns shown on the home page; only those that have a tile photo. */
