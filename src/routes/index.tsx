@@ -28,10 +28,12 @@ export const Route = createFileRoute("/")({
 
 const SLIDE_MS = 5000;
 const isPhoto = (v: Photo | undefined): v is Photo => v !== undefined;
+const generatedRoom = (id: string) => products.find((p) => p.id === id)?.ambiances.find((a) => a.generated);
 const heroSlides = [
-  { photo: ambianceOf("15x30/Casbah", 2), name: "Casbah" },
-  { photo: ambianceOf("28x45/Gazelle"), name: "Gazelle" },
-  { photo: ambianceOf("hex-29x33/Florenca"), name: "Florenca" },
+  { photo: generatedRoom("hex-29x33/Florenca"), name: "Florenca" },
+  { photo: generatedRoom("28x45/Dorga"), name: "Dorga" },
+  { photo: generatedRoom("28x45/Etoile"), name: "Etoile" },
+  { photo: generatedRoom("15x30/Zellige"), name: "Zellige" },
 ].flatMap((s) => (isPhoto(s.photo) ? [{ photo: s.photo, name: s.name }] : []));
 const teasers = [
   { photo: ambianceOf("15x30/Chems"), name: "Chems" },
