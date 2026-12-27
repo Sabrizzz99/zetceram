@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { formats, thicknessLabel, tileBox, type FormatId, type Photo } from "../lib/products";
 import { cn } from "../lib/utils";
 
-const START = { x: 26, y: -30 };
+const START = { x: 6, y: -18 };
 const LIMIT = 72;
 /** Largest tilt, in degrees, when the mouse reaches an edge of the view. */
 const HOVER_TILT = 40;
@@ -71,7 +71,7 @@ export function Tile3D({ photo, format, name, className, onOpen }: { photo: Phot
         tabIndex={0}
         aria-label={`Vue 3D du carreau ${name}. Survolez pour le faire tourner, cliquez pour agrandir.`}
         data-testid="tile-3d"
-        className="flex aspect-[4/3] w-full cursor-zoom-in touch-pan-y select-none items-start justify-center pb-12 pt-6 bg-background [perspective:1100px]"
+        className="flex w-full cursor-zoom-in touch-pan-y select-none items-center justify-center pb-12 pt-8 bg-background [perspective:1100px]"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
