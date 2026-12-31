@@ -36,7 +36,7 @@ const heroSlides = [
 ].flatMap((s) => (isPhoto(s.photo) ? [{ photo: s.photo, name: s.name }] : []));
 const teasers = [
   { photo: ambianceOf("15x30/Chems"), name: "Chems" },
-  { photo: ambianceOf("28x45/Hexa"), name: "Hexa" },
+  { photo: ambianceOf("28x45/Etoile"), name: "Etoile" },
   { photo: ambianceOf("30x30/Timimoune", 1), name: "Timimoune" },
 ].flatMap((s) => (isPhoto(s.photo) ? [{ photo: s.photo, name: s.name }] : []));
 const maisonImage = ambianceOf("15x30/Casbah", 1);

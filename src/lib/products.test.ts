@@ -38,15 +38,15 @@ describe("catalogue réel", () => {
     expect(sorted.slice(0, 6).map((p) => p.name)).toEqual(["Akfadou", "Alice", "Alta", "Andalous", "Ankara", "Antalia"]);
     expect(sorted.slice(-1).map((p) => p.name)).toEqual(["Zellige"]);
     expect(sorted.filter((p) => p.name === "Florenca")).toHaveLength(2);
-    expect(sorted).toHaveLength(62);
+    expect(sorted).toHaveLength(61);
     expect(products).toEqual(original);
   });
   it("lists exactly the official models per family", () => {
-    expect(names("28x45")).toEqual(["Ankara", "Britania", "Dorga", "Etoile", "Gazelle", "Hexa", "Maria", "Mezghena", "Nedjma", "Ramos"]);
+    expect(names("28x45")).toEqual(["Ankara", "Britania", "Dorga", "Etoile", "Gazelle", "Maria", "Mezghena", "Nedjma", "Ramos"]);
     expect(names("15x30")).toEqual(["Andalous", "Antalia", "Babel", "Bizerte", "Carthage", "Casbah", "Chardon", "Chems", "Hammamet", "Kamar", "Plaza", "Senia", "Sfax", "Siirt", "Tavira", "Tlemcene", "Wejda", "Zellige"]);
     expect(names("hex-29x33")).toEqual(["Akfadou", "Alta", "Colorful", "El Bey", "Florenca", "Granada", "Hawai", "Heritage", "Hilms", "Indonessia", "Jasmin", "Loire", "Louvre", "Oslo", "Oxyde", "Panama", "Relax", "Tahiti"]);
     expect(names("30x30")).toEqual(["Alice", "Arabesque", "Augusta", "Berlin", "Cortoba", "Florenca", "Froisse", "Hydraulico", "Mosaïque", "Moza", "Naples", "Pompei", "Sable", "Tatami", "Timgad", "Timimoune"]);
-    expect(products).toHaveLength(62);
+    expect(products).toHaveLength(61);
   });
 
   it("removes the five requested models from browsing and their pages", () => {

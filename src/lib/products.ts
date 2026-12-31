@@ -67,7 +67,7 @@ export function cardBox(format: FormatId, landscape = false): { widthPct: number
 
 /** Official catalogue: model names per format. */
 export const catalogue: Record<FormatId, string[]> = {
-  "28x45": ["Ankara", "Britania", "Dorga", "Etoile", "Gazelle", "Hexa", "Maria", "Mezghena", "Nedjma", "Ramos"],
+  "28x45": ["Ankara", "Britania", "Dorga", "Etoile", "Gazelle", "Maria", "Mezghena", "Nedjma", "Ramos"],
   "15x30": ["Andalous", "Antalia", "Babel", "Bizerte", "Carthage", "Casbah", "Chardon", "Chems", "Hammamet", "Kamar", "Plaza", "Senia", "Sfax", "Siirt", "Tavira", "Tlemcene", "Wejda", "Zellige"],
   "hex-29x33": ["Akfadou", "Alta", "Colorful", "El Bey", "Florenca", "Granada", "Hawai", "Heritage", "Hilms", "Indonessia", "Jasmin", "Loire", "Louvre", "Oslo", "Oxyde", "Panama", "Relax", "Tahiti"],
   "30x30": ["Alice", "Arabesque", "Augusta", "Berlin", "Cortoba", "Florenca", "Froisse", "Hydraulico", "Mosaïque", "Moza", "Naples", "Pompei", "Sable", "Tatami", "Timgad", "Timimoune"],
@@ -270,7 +270,7 @@ export function tileOf(id: string, index = 0): Photo | undefined {
 }
 
 /** Models whose second photo is the central decorative tile, the first one being the frieze. */
-const CENTRAL_SECOND = /\/(andalous|antalia|babel|bizerte|carthage|chardon|gazelle|hammamet|hexa|kamar|ramos|senia|sfax|siirt|tlemcene|wejda|zellige)-02\.jpg$/;
+const CENTRAL_SECOND = /\/(andalous|antalia|babel|bizerte|carthage|chardon|gazelle|hammamet|kamar|ramos|senia|sfax|siirt|tlemcene|wejda|zellige)-02\.jpg$/;
 
 /** The picture of a model in the lists: the central decorative tile rather than the frieze. */
 export function thumbnail(p: Pick<Product, "tiles">): Photo | undefined {
