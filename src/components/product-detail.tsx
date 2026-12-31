@@ -18,7 +18,7 @@ const pagerLink = "flex h-10 w-10 items-center justify-center rounded-sm text-co
 const galleryArrow = "absolute top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-md transition-colors duration-150 hover:bg-muted";
 const thumb = (active: boolean) => cn("block overflow-hidden rounded-md border-2 transition-colors duration-150", active ? "border-cobalt" : "border-transparent hover:border-border");
 
-/** Body of a model's page: room shot and tile gallery on the left, name and specifications on the right. */
+/** Body of a model's page: name on top, room shot with the tile on its right, then description and specifications. */
 export function ProductDetail({ product, search, previous, next }: { product: Product; search: FilterSearch; previous?: Product | undefined; next?: Product | undefined }) {
   const [roomIndex, setRoomIndex] = useState(0);
   const [tileIndex, setTileIndex] = useState(0);
@@ -77,9 +77,17 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
         </div>
       </div>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-12">
-        <div className="grid min-w-0 content-start gap-4">
-          {room && (
+      <header className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <h1 className="text-4xl sm:text-5xl">{product.name}</h1>
+        <p className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span className="rounded-full bg-primary px-4 py-1.5 text-primary-foreground">{spec.label}</span>
+          <span className="rounded-full border border-border px-4 py-1.5">Finition {sheet.finish.toLowerCase()}</span>
+        </p>
+      </header>
+
+      <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-8">
+        <div className="min-w-0">
+          {room ? (
             <section aria-label="Mises en situation">
               <div className="relative">
               <button
@@ -116,8 +124,12 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
                 </ul>
               )}
             </section>
+          ) : (
+            <p className="rounded-xl border border-border bg-muted p-6 text-sm text-muted-foreground">Mise en situation à venir.</p>
           )}
+        </div>
 
+        <div className="grid min-w-0 content-start gap-4">
           {tile ? (
             <section aria-label="Galerie du carreau">
               <div className="relative overflow-hidden rounded-xl bg-background">
@@ -134,7 +146,7 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
                   <ul className="mt-3 flex flex-wrap gap-2" aria-label="Unis et décors">
                     {product.tiles.map((photo, i) => (
                       <li key={photo.url}>
-                        <button type="button" onClick={() => setTileIndex(i)} aria-label={`Visuel ${photo.label}`} aria-pressed={i === tileIndex} title={photo.label} className={cn(thumb(i === tileIndex), "h-16 w-16")}>
+                        <button type="button" onClick={() => setTileIndex(i)} aria-label={`Visuel ${photo.label}`} aria-pressed={i === tileIndex} title={photo.label} className={cn(thumb(i === tileIndex), "h-14 w-14")}>
                           <Picture photo={photo} alt="" className="h-full w-full bg-background" {...(photo.contain ? { imgClassName: "object-contain" } : {})} />
                         </button>
                       </li>
@@ -150,31 +162,11 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
               <p className="mt-2 text-sm text-muted-foreground">Visuel du carreau à venir.</p>
             </section>
           )}
-        </div>
 
-        <div className="min-w-0">
-          <h1 className="text-4xl sm:text-5xl">{product.name}</h1>
-          <p className="mt-6 flex flex-wrap items-center gap-3 text-sm font-semibold">Format <span className="rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground">{spec.label}</span></p>
-          <p className="mt-5 text-sm leading-relaxed text-foreground/80"><strong className="font-semibold text-foreground">{product.name}</strong>{intro.slice(product.name.length)}</p>
-          <p className="mt-2 text-sm leading-relaxed text-foreground/80">{usage}</p>
-
-          <section className="mt-8 border-t border-border pt-8" aria-labelledby="product-features">
-            <h2 id="product-features" className="text-2xl">Caractéristiques techniques</h2>
-            <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3">
-              {features.map(([k, v]) => (
-                <div key={k}>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{k}</dt>
-                  <dd className="mt-1.5 text-sm font-medium text-foreground">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
-          <section className="mt-8 border-t border-border pt-8" aria-labelledby="product-actions">
-            <h2 id="product-actions" className="text-2xl">Ce modèle vous intéresse ?</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Nos carreaux sont vendus par notre réseau de grossistes et de détaillants : nous vérifions la disponibilité près de chez vous.</p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <AvailabilityButton product={interest} size="lg" className="sm:col-span-2">Vérifier la disponibilité</AvailabilityButton>
+          <section aria-labelledby="product-actions">
+            <h2 id="product-actions" className="sr-only">Ce modèle vous intéresse ?</h2>
+            <div className="grid gap-3">
+              <AvailabilityButton product={interest} size="lg">Vérifier la disponibilité</AvailabilityButton>
               {sheet.datasheetUrl ? (
                 <Button variant="outline" asChild><a href={sheet.datasheetUrl} download><Download size={16} /> Télécharger la fiche technique</a></Button>
               ) : (
@@ -183,6 +175,26 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
             </div>
           </section>
         </div>
+      </div>
+
+      <div className="mt-10 grid gap-8 border-t border-border pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
+        <div className="min-w-0">
+          <p className="text-sm leading-relaxed text-foreground/80"><strong className="font-semibold text-foreground">{product.name}</strong>{intro.slice(product.name.length)}</p>
+          <p className="mt-2 text-sm leading-relaxed text-foreground/80">{usage}</p>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Nos carreaux sont vendus par notre réseau de grossistes et de détaillants : nous vérifions la disponibilité près de chez vous.</p>
+        </div>
+
+        <section className="min-w-0" aria-labelledby="product-features">
+          <h2 id="product-features" className="text-2xl">Caractéristiques techniques</h2>
+          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3">
+            {features.map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{k}</dt>
+                <dd className="mt-1.5 text-sm font-medium text-foreground">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       </div>
 
       {others.length > 0 && (
