@@ -81,6 +81,7 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
         <div className="grid min-w-0 content-start gap-4">
           {room && (
             <section aria-label="Mises en situation">
+              <div className="relative">
               <button
                 type="button"
                 data-testid="room-photo"
@@ -96,6 +97,13 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
               >
                 <Picture key={room.url} photo={room} alt={`Mise en situation : ${product.name}`} eager className="aspect-[4/3] w-full animate-fade-in" imgClassName="transition-[opacity,transform] ease-out" imgStyle={roomOrigin ? { transform: "scale(2)", transformOrigin: roomOrigin } : undefined} />
               </button>
+              {product.ambiances.length > 1 && (
+                <>
+                  <button type="button" className={cn(galleryArrow, "left-3")} onClick={() => setRoomIndex((product.ambiances.indexOf(room) + product.ambiances.length - 1) % product.ambiances.length)} aria-label="Mise en situation précédente"><ChevronLeft size={18} /></button>
+                  <button type="button" className={cn(galleryArrow, "right-3")} onClick={() => setRoomIndex((product.ambiances.indexOf(room) + 1) % product.ambiances.length)} aria-label="Mise en situation suivante"><ChevronRight size={18} /></button>
+                </>
+              )}
+              </div>
               {product.ambiances.length > 1 && (
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {product.ambiances.map((photo, i) => (
