@@ -82,7 +82,7 @@ describe("photos du catalogue", () => {
     const berlin = byId("30x30/Berlin");
     expect(berlin.tiles.map(file)).not.toContain("berlin-12.jpg");
     expect(berlin.ambiances.map(file)).toContain("berlin-12.jpg");
-    expect(file(thumbnail(byId("30x30/Moza")))).toBe("moza-02.jpg");
+    expect(file(thumbnail(byId("30x30/Moza")))).toBe("moza-11.jpg");
   });
 
   it("shows the two Hydraulico tiles", () => {
