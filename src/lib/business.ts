@@ -28,7 +28,7 @@ export function availabilityLink(product?: string, number: string = contact.what
   return `${base}?text=${encodeURIComponent(text)}`;
 }
 
-export type SalesPoint = { wilaya: string; name: string; address: string; phone: string };
+export type SalesPoint = { wilaya: string; commune: string; name: string; address: string; phone: string };
 
 /** Resellers shown on the "Points de vente" page. Add them only from the owner's official list. */
 export const salesPoints: SalesPoint[] = [];
