@@ -179,7 +179,7 @@ function Index() {
             <div className="flex flex-col justify-center">
               <p className="eyebrow text-terracotta-deep">Terre cuite émaillée · Patrimoine algérien</p>
               <h2 id="heritage-title" className="mt-4 text-4xl leading-tight sm:text-5xl">Chaque carreau porte la signature des espaces traditionnels algériens.</h2>
-              <p className="mt-7 text-lg leading-relaxed text-foreground/80">Façonnées en pâte rouge, nos faïences murales et terres cuites révèlent sous l’émail brillant les nuances de la main, du feu et du temps.</p>
+              <p className="mt-7 text-lg leading-relaxed text-foreground/80">Façonnées en pâte rouge, nos faïences murales révèlent sous l’émail brillant les nuances de la main, du feu et du temps.</p>
               <p className="mt-4 leading-relaxed text-foreground/80">Notre passion naît de la terre cuite algérienne et des géométries historiques de ses faïences. Nous les réinterprétons avec un émail brillant, pour les architectures contemporaines comme pour les maisons de caractère.</p>
               <blockquote className="mt-9 border-l-2 border-terracotta pl-5">
                 <p className="font-display text-2xl italic leading-snug text-cobalt sm:text-3xl">Le geste ancien, tourné vers demain.</p>
