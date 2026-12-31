@@ -4,7 +4,7 @@ import { ArrowRight, Building2, ChevronLeft, ChevronRight, Home, Pause, Play, Ru
 import { Button } from "../components/ui/button";
 import { Picture } from "../components/picture";
 import { SiteFooter, SiteHeader } from "../components/site-chrome";
-import { AvailabilityButton } from "../components/availability-button";
+import { WhereToBuyButton } from "../components/where-to-buy-button";
 import { proofs } from "../lib/business";
 import { ProductCard } from "../components/product-card";
 import { visibleProducts } from "../lib/catalogue-search";
@@ -58,9 +58,9 @@ const motifs = ["15x30/Zellige", "15x30/Andalous", "30x30/Arabesque", "30x30/Tim
   .slice(0, 4);
 
 const audiences = [
-  { icon: Home, title: "Particuliers", benefit: "Vous construisez ou rénovez ? Indiquez le modèle et votre wilaya : nous vérifions sa disponibilité chez le revendeur le plus proche.", action: "Vérifier la disponibilité", request: null },
-  { icon: Ruler, title: "Architectes et décorateurs", benefit: "Des motifs et des formats documentés pour accompagner vos choix avec vos clients.", action: "Vérifier la disponibilité", request: null },
-  { icon: Building2, title: "Entreprises et promoteurs", benefit: "Indiquez vos modèles et vos surfaces : nous vous orientons vers le grossiste de votre région.", action: "Vérifier la disponibilité", request: null },
+  { icon: Home, title: "Particuliers", benefit: "Vous construisez ou rénovez ? Indiquez le modèle et votre wilaya : nous vérifions sa disponibilité chez le revendeur le plus proche.", request: null },
+  { icon: Ruler, title: "Architectes et décorateurs", benefit: "Des motifs et des formats documentés pour accompagner vos choix avec vos clients.", request: null },
+  { icon: Building2, title: "Entreprises et promoteurs", benefit: "Indiquez vos modèles et vos surfaces : nous vous orientons vers le grossiste de votre région.", request: null },
   { icon: Store, title: "Grossistes et détaillants", benefit: `Un catalogue de ${products.length} modèles à proposer à vos clients, avec des conditions établies selon vos volumes.`, action: "Nous écrire", request: null },
 ] as const;
 
@@ -122,7 +122,7 @@ function Index() {
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-background/90 sm:text-xl">Faïences murales et terres cuites émaillées pour le revêtement de tous vos espaces, disponibles chez nos grossistes et détaillants.</p>
             <div className="mt-8 grid gap-3 [text-shadow:none] sm:flex sm:flex-wrap">
               <Button variant="sun" size="lg" asChild><Link to="/produits">Découvrir les collections <ArrowRight size={16} aria-hidden="true" /></Link></Button>
-              <AvailabilityButton variant="outline" size="lg" className="border-background text-background hover:bg-background hover:text-foreground" />
+              <WhereToBuyButton variant="outline" size="lg" className="border-background text-background hover:bg-background hover:text-foreground" />
             </div>
           </div>
         </div>
@@ -234,7 +234,7 @@ function Index() {
                 <a.icon className="text-cobalt" size={26} strokeWidth={1.5} aria-hidden="true" />
                 <h3 className="mt-5 text-2xl leading-snug">{a.title}</h3>
                 <p className="mt-3 flex-1 text-base leading-relaxed text-foreground/75">{a.benefit}</p>
-                <AvailabilityButton variant="outline" size="sm" className="mt-6 self-start">{a.action}</AvailabilityButton>
+                <WhereToBuyButton variant="outline" size="sm" className="mt-6 self-start" />
               </li>
             ))}
           </ul>
@@ -254,7 +254,7 @@ function Index() {
               </li>
             ))}
           </ol>
-          <div className="mt-12"><AvailabilityButton variant="sun" size="lg" /></div>
+          <div className="mt-12"><WhereToBuyButton variant="sun" size="lg" /></div>
         </div>
       </section>
 

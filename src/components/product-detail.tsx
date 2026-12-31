@@ -5,7 +5,7 @@ import { technical } from "../lib/business";
 import type { FilterSearch } from "../lib/catalogue-search";
 import { coloursOf, describe, destinationLabel, formats, relatedProducts, thicknessLabel, type Product } from "../lib/products";
 import { cn } from "../lib/utils";
-import { AvailabilityButton } from "./availability-button";
+import { WhereToBuyButton } from "./where-to-buy-button";
 import { Picture } from "./picture";
 import { ProductCard } from "./product-card";
 import { Tile3D } from "./tile-3d";
@@ -153,7 +153,7 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
           <section aria-labelledby="product-actions">
             <h2 id="product-actions" className="sr-only">Ce modèle vous intéresse ?</h2>
             <div className="grid gap-3">
-              <AvailabilityButton product={interest} size="lg">Vérifier la disponibilité</AvailabilityButton>
+              <WhereToBuyButton product={interest} size="lg" />
               {sheet.datasheetUrl ? (
                 <Button variant="outline" asChild><a href={sheet.datasheetUrl} download><Download size={16} /> Télécharger la fiche technique</a></Button>
               ) : (
@@ -168,7 +168,7 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
         <div className="min-w-0">
           <p className="text-sm leading-relaxed text-foreground/80"><strong className="font-semibold text-foreground">{product.name}</strong>{intro.slice(product.name.length)}</p>
           <p className="mt-2 text-sm leading-relaxed text-foreground/80">{usage}</p>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Nos carreaux sont vendus par notre réseau de grossistes et de détaillants : nous vérifions la disponibilité près de chez vous.</p>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Nos carreaux sont vendus par notre réseau de grossistes et de détaillants.</p>
         </div>
 
         <section className="min-w-0" aria-labelledby="product-features">

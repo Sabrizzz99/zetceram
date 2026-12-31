@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, MessageCircle, X } from "lucide-react";
 import { availabilityLink, contact } from "../lib/business";
 import { formatIds, formats } from "../lib/products";
-import { AvailabilityButton } from "./availability-button";
+import { WhereToBuyButton } from "./where-to-buy-button";
 import { Button } from "./ui/button";
 import { BrandLogo } from "./brand-logo";
 
@@ -11,6 +11,7 @@ const navItems = [
   { label: "Accueil", to: "/" },
   { label: "Produits", to: "/produits" },
   { label: "Inspirations", to: "/inspirations" },
+  { label: "Points de vente", to: "/points-de-vente" },
 ] as const;
 
 export function SiteHeader() {
@@ -27,7 +28,7 @@ export function SiteHeader() {
               <Link key={item.label} to={item.to} className="transition-colors duration-150 hover:text-sun" activeOptions={{ exact: true }} activeProps={{ className: "text-sun" }}>{item.label}</Link>
             ))}
           </nav>
-          <AvailabilityButton variant="outline" size="sm" className="border-background/70 px-4 hover:bg-background hover:text-foreground" />
+          <WhereToBuyButton variant="outline" size="sm" className="border-background/70 px-4 hover:bg-background hover:text-foreground" />
         </div>
         <Button variant="ghost" className="h-10 w-10 px-0 md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</Button>
       </div>
@@ -37,7 +38,7 @@ export function SiteHeader() {
             {navItems.map((item) => (
               <Link key={item.label} to={item.to} onClick={() => setMenuOpen(false)}>{item.label}</Link>
             ))}
-            <AvailabilityButton variant="sun" className="mt-1 w-full" onActivate={() => setMenuOpen(false)} />
+            <WhereToBuyButton variant="sun" className="mt-1 w-full" onActivate={() => setMenuOpen(false)} />
           </div>
         </nav>
       )}
@@ -63,10 +64,10 @@ export function SiteFooter() {
           <div>
             <p className="eyebrow text-terracotta-deep">Près de chez vous</p>
             <h2 id="footer-quote" className="mt-3 text-3xl sm:text-5xl">Un modèle vous plaît ?</h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-foreground/75">Indiquez le modèle, la surface et votre wilaya : nous vérifions sa disponibilité auprès de notre réseau de grossistes et de détaillants.</p>
+            <p className="mt-4 max-w-xl leading-relaxed text-foreground/75">Nos carreaux sont vendus par notre réseau de grossistes et de détaillants, près de chez vous.</p>
           </div>
           <div className="grid shrink-0 gap-3 sm:justify-items-end">
-            <AvailabilityButton size="lg" />
+            <WhereToBuyButton size="lg" />
           </div>
         </div>
       </section>
@@ -91,7 +92,7 @@ export function SiteFooter() {
                 {details.map((d) => <div key={d.label}><dt className="text-xs text-background/60">{d.label}</dt><dd className="mt-0.5">{d.node}</dd></div>)}
               </dl>
             ) : (
-              <p className="mt-5 text-sm leading-relaxed text-background/70">Écrivez-nous sur WhatsApp pour vérifier la disponibilité d’un modèle.</p>
+              <p className="mt-5 text-sm leading-relaxed text-background/70">Écrivez-nous sur WhatsApp.</p>
             )}
             <h3 className="mt-6 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-background/60">Horaires</h3>
             <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-background/70">{contact.hours || "Les demandes envoyées par le formulaire sont enregistrées à toute heure."}</p>
@@ -100,7 +101,7 @@ export function SiteFooter() {
             <h2 className={footerHeading}>Liens utiles</h2>
             <ul className="mt-5 grid gap-3 text-sm">
               {navItems.map((item) => <li key={item.label}><Link to={item.to} className={footerLink}>{item.label}</Link></li>)}
-              {whatsapp && <li><a href={whatsapp} target="_blank" rel="noopener noreferrer" className={footerLink}>Vérifier la disponibilité sur WhatsApp</a></li>}
+              {whatsapp && <li><a href={whatsapp} target="_blank" rel="noopener noreferrer" className={footerLink}>Contactez-nous sur WhatsApp</a></li>}
             </ul>
           </div>
         </div>
@@ -108,7 +109,7 @@ export function SiteFooter() {
       </footer>
 
       {whatsapp && (
-        <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Demander la disponibilité sur WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-cobalt text-background shadow-md ring-2 ring-background transition-transform duration-200 hover:scale-105">
+        <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Contactez-nous sur WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-cobalt text-background shadow-md ring-2 ring-background transition-transform duration-200 hover:scale-105">
           <MessageCircle size={22} />
         </a>
       )}

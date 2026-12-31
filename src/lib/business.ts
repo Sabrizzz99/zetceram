@@ -28,6 +28,11 @@ export function availabilityLink(product?: string, number: string = contact.what
   return `${base}?text=${encodeURIComponent(text)}`;
 }
 
+export type SalesPoint = { wilaya: string; name: string; address: string; phone: string };
+
+/** Resellers shown on the "Points de vente" page. Add them only from the owner's official list. */
+export const salesPoints: SalesPoint[] = [];
+
 /** Proof band under the home hero. `value` is the highlighted figure; leave it empty when there is none. */
 export const proofs: { title: string; value: string; detail: string }[] = [
   { title: "Catalogue", value: `${products.length} modèles`, detail: "Quatre formats, pour le sol et pour le mur." },

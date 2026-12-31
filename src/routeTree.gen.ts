@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as InspirationsRouteImport } from './routes/inspirations'
+import { Route as PointsDeVenteRouteImport } from './routes/points-de-vente'
 import { Route as ProduitsRouteImport } from './routes/produits'
 import { Route as ProduitsSlugRouteImport } from './routes/produits_.$slug'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const InspirationsRoute = InspirationsRouteImport.update({
   id: '/inspirations',
   path: '/inspirations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PointsDeVenteRoute = PointsDeVenteRouteImport.update({
+  id: '/points-de-vente',
+  path: '/points-de-vente',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProduitsRoute = ProduitsRouteImport.update({
@@ -38,12 +44,14 @@ const ProduitsSlugRoute = ProduitsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/inspirations': typeof InspirationsRoute
+  '/points-de-vente': typeof PointsDeVenteRoute
   '/produits': typeof ProduitsRoute
   '/produits/$slug': typeof ProduitsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/inspirations': typeof InspirationsRoute
+  '/points-de-vente': typeof PointsDeVenteRoute
   '/produits': typeof ProduitsRoute
   '/produits/$slug': typeof ProduitsSlugRoute
 }
@@ -51,20 +59,30 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/inspirations': typeof InspirationsRoute
+  '/points-de-vente': typeof PointsDeVenteRoute
   '/produits': typeof ProduitsRoute
   '/produits_/$slug': typeof ProduitsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/inspirations' | '/produits' | '/produits/$slug'
+  fullPaths:
+    '/' | '/inspirations' | '/points-de-vente' | '/produits' | '/produits/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/inspirations' | '/produits' | '/produits/$slug'
-  id: '__root__' | '/' | '/inspirations' | '/produits' | '/produits_/$slug'
+  to:
+    '/' | '/inspirations' | '/points-de-vente' | '/produits' | '/produits/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/inspirations'
+    | '/points-de-vente'
+    | '/produits'
+    | '/produits_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   InspirationsRoute: typeof InspirationsRoute
+  PointsDeVenteRoute: typeof PointsDeVenteRoute
   ProduitsRoute: typeof ProduitsRoute
   ProduitsSlugRoute: typeof ProduitsSlugRoute
 }
@@ -83,6 +101,13 @@ declare module '@tanstack/react-router' {
       path: '/inspirations'
       fullPath: '/inspirations'
       preLoaderRoute: typeof InspirationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/points-de-vente': {
+      id: '/points-de-vente'
+      path: '/points-de-vente'
+      fullPath: '/points-de-vente'
+      preLoaderRoute: typeof PointsDeVenteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/produits': {
@@ -105,6 +130,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   InspirationsRoute: InspirationsRoute,
+  PointsDeVenteRoute: PointsDeVenteRoute,
   ProduitsRoute: ProduitsRoute,
   ProduitsSlugRoute: ProduitsSlugRoute,
 }
