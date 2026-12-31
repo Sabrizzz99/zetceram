@@ -120,6 +120,11 @@ export function variantLabel(fileName: string, slug: string): string {
   return rest.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 }
 
+/** Tile the owner wants shown first for a model: Moza's blue pattern. */
+function isFeatured(photo: Photo): boolean {
+  return /\/moza-11\.jpg$/.test(photo.url);
+}
+
 function photosOf(format: FormatId, name: string, kind: "tiles" | "ambiances"): Photo[] {
   const slug = modelSlug(name);
   const prefix = `${CATALOGUE_DIR}${format}/${slug}/${kind}/`;
@@ -248,7 +253,7 @@ export const products: Product[] = formatIds.flatMap((format) =>
     const hexa = (kind: "tiles" | "ambiances") => (flat ? hexaPhotosOf(name, kind) : []);
     // Decorated tiles come first, so they are the model's main image; the rest keeps its order.
     const isDecor = (p: Photo) => /d[ée]co/i.test(p.label);
-    const tiles = [...photosOf(format, name, "tiles"), ...hexa("tiles")].sort((a, b) => Number(isDecor(b)) - Number(isDecor(a)));
+    const tiles = [...photosOf(format, name, "tiles"), ...hexa("tiles")].sort((a, b) => Number(isFeatured(b)) - Number(isFeatured(a)) || Number(isDecor(b)) - Number(isDecor(a)));
     const cover = tiles.length === 0 ? hexa("ambiances")[0] : undefined;
     return { id, slug: productSlug(format, name), name, format, tiles, ambiances: [...generatedOf(format, name), ...photosOf(format, name, "ambiances"), ...hexa("ambiances"), ...(extraAmbiances[id] ?? [])], ...(cover ? { cover } : {}) };
   }),
@@ -280,7 +285,7 @@ const CENTRAL_SECOND = /\/(andalous|antalia|babel|bizerte|carthage|chardon|gazel
 
 /** The picture of a model in the lists: the central decorative tile rather than the frieze. */
 export function thumbnail(p: Pick<Product, "tiles">): Photo | undefined {
-  return p.tiles.find((t) => /d[ée]co/i.test(t.label)) ?? p.tiles.find((t) => /-unie?\.jpg$/.test(t.url)) ?? p.tiles.find((t) => CENTRAL_SECOND.test(t.url)) ?? p.tiles[0];
+  return p.tiles.find(isFeatured) ?? p.tiles.find((t) => /d[ée]co/i.test(t.label)) ?? p.tiles.find((t) => /-unie?\.jpg$/.test(t.url)) ?? p.tiles.find((t) => CENTRAL_SECOND.test(t.url)) ?? p.tiles[0];
 }
 
 /** One reference per tile visual; a model without tile visual counts as one reference. */
