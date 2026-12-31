@@ -141,7 +141,7 @@ const hexaSizes: Record<string, number[]> = hexaDimensions;
 const HEXA_DIR = "../assets/hexa/";
 const HEXA_KINDS = { uni: "Uni", deco: "Décor", bande: "Frise", amb: "Ambiance" } as const;
 /** Models whose tiles are grouped by colour, in the owner's colour order, instead of plain tiles first. */
-const COLOUR_GROUPS: Record<string, string[]> = { casbah: ["Marron", "Cotto", "Gold", "Vert"] };
+const COLOUR_GROUPS: Record<string, string[]> = { casbah: ["Marron", "Cotto", "Gold", "Vert"], tlemcene: ["Multicolore", "Bleu"] };
 const colourName = (words: string) => words.split("-").filter(Boolean).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ").replace("Fonce", "Foncé");
 
 export type HexaVisual = { kind: "tiles" | "ambiances"; label: string; /** Sort key: plain tiles first, then decors. */ order: string };
