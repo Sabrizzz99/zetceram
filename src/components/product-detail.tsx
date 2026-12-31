@@ -40,7 +40,6 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
   useEffect(() => { setRoomIndex(0); setTileIndex(0); setViewer(null); }, [product.id]);
 
   const interest = `${product.name} · ${spec.label}`;
-  const family = spec.shape === "Hexagonal" ? "Hexagonal" : spec.family;
   // A value that has not been supplied is left out: nothing is shown until the official figure exists.
   const features = ([
     ["Format", spec.label],
@@ -59,33 +58,21 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
   const [intro, usage] = describe(product, sheet.finish);
 
   return (
-    <article className="mx-auto max-w-7xl px-5 pb-16 pt-6 lg:px-8">
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-        <nav aria-label="Fil d’Ariane" className="min-w-0 text-sm text-muted-foreground">
-          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <li><Link to="/" className="transition-colors duration-150 hover:text-cobalt">Accueil</Link></li>
-            <li aria-hidden="true">/</li>
-            <li><Link to="/produits" search={{ format: [product.format] }} className="transition-colors duration-150 hover:text-cobalt">{family}</Link></li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="truncate font-semibold text-foreground">{product.name}</li>
-          </ol>
-        </nav>
-        <div className="flex items-center">
-          {previous && <Link to="/produits/$slug" params={{ slug: previous.slug }} search={search} replace className={pagerLink} aria-label={`Modèle précédent : ${previous.name}`}><ChevronLeft size={18} /></Link>}
-          <Link to="/produits" search={search} className={pagerLink} aria-label="Retour à la grille des produits"><LayoutGrid size={16} /></Link>
-          {next && <Link to="/produits/$slug" params={{ slug: next.slug }} search={search} replace className={pagerLink} aria-label={`Modèle suivant : ${next.name}`}><ChevronRight size={18} /></Link>}
-        </div>
-      </div>
-
-      <header className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h1 className="text-4xl sm:text-5xl">{product.name}</h1>
+    <article className="mx-auto max-w-7xl px-5 pb-16 pt-3 lg:px-8">
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <h1 className="text-3xl sm:text-4xl">{product.name}</h1>
         <p className="flex flex-wrap items-center gap-2 text-xs font-semibold">
           <span className="rounded-full bg-primary px-4 py-1.5 text-primary-foreground">{spec.label}</span>
           <span className="rounded-full border border-border px-4 py-1.5">Finition {sheet.finish.toLowerCase()}</span>
         </p>
+        <div className="ml-auto flex items-center">
+          {previous && <Link to="/produits/$slug" params={{ slug: previous.slug }} search={search} replace className={pagerLink} aria-label={`Modèle précédent : ${previous.name}`}><ChevronLeft size={18} /></Link>}
+          <Link to="/produits" search={search} className={pagerLink} aria-label="Retour à la grille des produits"><LayoutGrid size={16} /></Link>
+          {next && <Link to="/produits/$slug" params={{ slug: next.slug }} search={search} replace className={pagerLink} aria-label={`Modèle suivant : ${next.name}`}><ChevronRight size={18} /></Link>}
+        </div>
       </header>
 
-      <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-8">
+      <div className="mt-3 grid items-start gap-6 lg:grid-cols-[min(64%,max(28rem,calc((100svh-15rem)*4/3)))_minmax(0,1fr)] lg:gap-8">
         <div className="min-w-0">
           {room ? (
             <section aria-label="Mises en situation">
@@ -116,7 +103,7 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {product.ambiances.map((photo, i) => (
                     <li key={photo.url}>
-                      <button type="button" onClick={() => setRoomIndex(i)} aria-label={`Afficher la mise en situation ${i + 1} sur ${product.ambiances.length}`} aria-pressed={i === roomIndex} className={cn(thumb(i === roomIndex), "h-16 w-24")}>
+                      <button type="button" onClick={() => setRoomIndex(i)} aria-label={`Afficher la mise en situation ${i + 1} sur ${product.ambiances.length}`} aria-pressed={i === roomIndex} className={cn(thumb(i === roomIndex), "h-14 w-20")}>
                         <Picture photo={photo} alt="" className="h-full w-full" />
                       </button>
                     </li>
@@ -129,7 +116,7 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
           )}
         </div>
 
-        <div className="grid min-w-0 content-start gap-4">
+        <div className="grid min-w-0 content-start gap-3">
           {tile ? (
             <section aria-label="Galerie du carreau">
               <div className="relative overflow-hidden rounded-xl bg-background">
@@ -146,7 +133,7 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
                   <ul className="mt-3 flex flex-wrap gap-2" aria-label="Unis et décors">
                     {product.tiles.map((photo, i) => (
                       <li key={photo.url}>
-                        <button type="button" onClick={() => setTileIndex(i)} aria-label={`Visuel ${photo.label}`} aria-pressed={i === tileIndex} title={photo.label} className={cn(thumb(i === tileIndex), "h-14 w-14")}>
+                        <button type="button" onClick={() => setTileIndex(i)} aria-label={`Visuel ${photo.label}`} aria-pressed={i === tileIndex} title={photo.label} className={cn(thumb(i === tileIndex), "h-12 w-12")}>
                           <Picture photo={photo} alt="" className="h-full w-full bg-background" {...(photo.contain ? { imgClassName: "object-contain" } : {})} />
                         </button>
                       </li>
