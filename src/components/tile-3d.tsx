@@ -120,7 +120,6 @@ export function Tile3D({ photo, format, name, className, onOpen }: { photo: Phot
           {technical[format].finish !== "Mate" && <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ clipPath, transform: "translateZ(0.5px)", backgroundImage: "linear-gradient(105deg, transparent 38%, color-mix(in oklab, var(--background) 38%, transparent) 50%, transparent 62%)", backgroundSize: "260% 100%", backgroundPosition: `${50 + angle.y * 0.9}% 0` }} />}
         </div>
       </div>
-      <p className="pointer-events-none absolute bottom-3 left-3 text-xs text-muted-foreground">Survolez pour faire tourner · cliquez pour agrandir</p>
     </div>
   );
 }

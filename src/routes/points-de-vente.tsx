@@ -4,7 +4,7 @@ import { Search } from "lucide-react";
 import { AvailabilityButton } from "../components/availability-button";
 import { PageHero } from "../components/page-hero";
 import { SiteFooter, SiteHeader } from "../components/site-chrome";
-import { salesPoints } from "../lib/business";
+import { salesPoints, type SalesPoint } from "../lib/business";
 import { tileOf } from "../lib/products";
 import { communesOf, searchCommunes, searchWilayas } from "../lib/wilayas";
 import { cn } from "../lib/utils";
@@ -25,6 +25,23 @@ export const Route = createFileRoute("/points-de-vente")({
 });
 
 const heroTexture = tileOf("28x45/Nedjma", 1);
+function PointsList({ points }: { points: SalesPoint[] }) {
+  return (
+    <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {points.map((p) => (
+        <li key={`${p.name}-${p.phone}`} className="border border-border p-5 text-sm leading-relaxed">
+          <p className="font-semibold">{p.name}</p>
+          <p className="text-muted-foreground">{p.address}</p>
+          <p className="mt-2 flex flex-wrap gap-x-4">
+            {p.phone && <a className="text-cobalt" href={`tel:${p.phone.split("/")[0]?.replace(/[^\d+]/g, "")}`}>{p.phone}</a>}
+            {p.map && <a className="text-cobalt underline underline-offset-4" href={p.map} target="_blank" rel="noopener noreferrer">Voir sur la carte</a>}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function SalesPointsPage() {
   const { modele } = Route.useSearch();
   const [text, setText] = useState("");
@@ -32,7 +49,9 @@ function SalesPointsPage() {
   const [commune, setCommune] = useState("");
   const matches = searchWilayas(text);
   const communeMatches = searchCommunes(text);
-  const points = salesPoints.filter((p) => p.wilaya === wilaya && (commune === "" || p.commune === commune));
+  const inWilaya = salesPoints.filter((p) => p.wilaya === wilaya);
+  const inCommune = inWilaya.filter((p) => p.commune === commune);
+  const points = inCommune.length > 0 ? inCommune : inWilaya;
   const place = commune && wilaya ? `la commune de ${commune} (wilaya de ${wilaya})` : wilaya ? `la wilaya de ${wilaya}` : null;
   const pick = (w: string, c = "") => { setWilaya(w); setCommune(c); };
   return (
@@ -81,6 +100,16 @@ function SalesPointsPage() {
           {matches.length === 0 && communeMatches.length === 0 && <p className="mt-4 text-sm text-muted-foreground">Aucune wilaya ni commune ne correspond.</p>}
 
           <div className="my-10" aria-live="polite">
+            {!wilaya && text === "" && (
+              <div className="grid gap-8">
+                {searchWilayas("").filter((w) => salesPoints.some((p) => p.wilaya === w)).map((w) => (
+                  <section key={w} aria-label={`Points de vente : ${w}`}>
+                    <h2 className="text-2xl">{w}</h2>
+                    <PointsList points={salesPoints.filter((p) => p.wilaya === w)} />
+                  </section>
+                ))}
+              </div>
+            )}
             {wilaya && (
               <section aria-label={`Points de vente : ${wilaya}`}>
                 <h2 className="text-2xl">{commune ? `${commune}, ${wilaya}` : wilaya}</h2>
@@ -92,17 +121,12 @@ function SalesPointsPage() {
                   </select>
                 </label>
                 {points.length === 0 ? (
-                  <p className="mt-3 text-sm text-muted-foreground">La liste des points de vente arrive bientôt. Contactez-nous, nous vous orientons.</p>
+                  <p className="mt-3 text-sm text-muted-foreground">Pas encore de point de vente référencé dans cette wilaya. Contactez-nous, nous vous orientons.</p>
                 ) : (
-                  <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {points.map((p) => (
-                      <li key={`${p.name}-${p.address}`} className="border border-border p-5 text-sm leading-relaxed">
-                        <p className="font-semibold">{p.name}</p>
-                        <p className="text-muted-foreground">{p.address}</p>
-                        {p.phone && <a className="text-cobalt" href={`tel:${p.phone.replace(/\s/g, "")}`}>{p.phone}</a>}
-                      </li>
-                    ))}
-                  </ul>
+                  <>
+                    {commune && inCommune.length === 0 && <p className="mt-3 text-sm text-muted-foreground">Aucun point de vente référencé à {commune}. Voici ceux de la wilaya.</p>}
+                    <PointsList points={points} />
+                  </>
                 )}
               </section>
             )}
