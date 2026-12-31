@@ -133,10 +133,10 @@ describe("filtres produits", () => {
     expect(result.every((p) => p.format === "30x30" || p.format === "hex-29x33")).toBe(true);
   });
 
-  it("combines groups: Sol + Mate keeps only the 30 × 30 models", () => {
-    const result = filterProducts(products, { ...none, destinations: ["Sol"], finishes: ["Mate"] });
-    expect(result).toHaveLength(products.filter((p) => p.format === "30x30").length);
-    expect(result.every((p) => p.format === "30x30")).toBe(true);
+  it("combines groups: Mur + Mate keeps only the 18 hexagonal models", () => {
+    const result = filterProducts(products, { ...none, destinations: ["Mur"], finishes: ["Mate"] });
+    expect(result).toHaveLength(18);
+    expect(result.every((p) => p.format === "hex-29x33")).toBe(true);
   });
 });
 

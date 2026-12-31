@@ -53,6 +53,6 @@ const emptySheet: TechnicalSheet = { finish: "Émaillée brillante", slipRating:
 export const technical: Record<FormatId, TechnicalSheet> = {
   "28x45": { ...emptySheet },
   "15x30": { ...emptySheet },
-  "hex-29x33": { ...emptySheet },
+  "hex-29x33": { ...emptySheet, finish: "Mate" },
   "30x30": { ...emptySheet, finish: "Mate" },
 };

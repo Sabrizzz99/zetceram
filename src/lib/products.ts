@@ -37,9 +37,9 @@ export const formatFilterOptions: FormatId[] = ["15x30", "28x45", "hex-29x33", "
 export type Finish = "Mate" | "Brillante";
 export const finishOptions: Finish[] = ["Mate", "Brillante"];
 
-/** The 30 × 30 floor tiles are matte, the wall tiles are glazed glossy. */
+/** The 30 × 30 and hexagonal tiles are matte, the rectangular wall tiles are glazed glossy. */
 export function finishOf(format: FormatId): Finish {
-  return format === "30x30" ? "Mate" : "Brillante";
+  return format === "30x30" || format === "hex-29x33" ? "Mate" : "Brillante";
 }
 
 /** Thickness label to display, or null when none must be shown. */
