@@ -1,28 +1,24 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight, Download, FileText, LayoutGrid } from "lucide-react";
+import { ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
 import { technical } from "../lib/business";
 import type { FilterSearch } from "../lib/catalogue-search";
 import { coloursOf, describe, destinationLabel, formats, relatedProducts, thicknessLabel, type Product } from "../lib/products";
 import { cn } from "../lib/utils";
-import { WhereToBuyButton } from "./where-to-buy-button";
 import { Picture } from "./picture";
 import { ProductCard } from "./product-card";
 import { Tile3D } from "./tile-3d";
 import { ZoomViewer, type Visual } from "./zoom-viewer";
 import { TileFrame } from "./tile-frame";
-import { useQuote } from "./quote-dialog";
-import { Button } from "./ui/button";
 
 const pagerLink = "flex h-10 w-10 items-center justify-center rounded-sm text-cobalt transition-colors duration-150 hover:bg-ivory";
 const galleryArrow = "absolute top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-md transition-colors duration-150 hover:bg-muted";
 const thumb = (active: boolean) => cn("block overflow-hidden rounded-md border-2 transition-colors duration-150", active ? "border-cobalt" : "border-transparent hover:border-border");
 
-/** Body of a model's page: name on top, room shot with the tile on its right, then description and specifications. */
+/** Body of a model's page: name on top, room shot with the tile on its right, the specifications under the tile, then the description across the page. */
 export function ProductDetail({ product, search, previous, next }: { product: Product; search: FilterSearch; previous?: Product | undefined; next?: Product | undefined }) {
   const [roomIndex, setRoomIndex] = useState(0);
   const [tileIndex, setTileIndex] = useState(0);
-  const openQuote = useQuote();
   const spec = formats[product.format];
   const sheet = technical[product.format];
   const room = product.ambiances[Math.min(roomIndex, Math.max(product.ambiances.length - 1, 0))];
@@ -39,7 +35,6 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
 
   useEffect(() => { setRoomIndex(0); setTileIndex(0); setViewer(null); }, [product.id]);
 
-  const interest = `${product.name} · ${spec.label}`;
   // A value that has not been supplied is left out: nothing is shown until the official figure exists.
   const features = ([
     ["Format", spec.label],
@@ -72,7 +67,7 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
         </div>
       </header>
 
-      <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-8">
+      <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
         <div className="min-w-0">
           {room ? (
             <section aria-label="Mises en situation">
@@ -150,39 +145,21 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
             </section>
           )}
 
-          <section aria-labelledby="product-actions">
-            <h2 id="product-actions" className="sr-only">Ce modèle vous intéresse ?</h2>
-            <div className="grid gap-3">
-              <WhereToBuyButton product={interest} size="lg" />
-              {sheet.datasheetUrl ? (
-                <Button variant="outline" asChild><a href={sheet.datasheetUrl} download><Download size={16} /> Télécharger la fiche technique</a></Button>
-              ) : (
-                <Button variant="outline" onClick={() => openQuote({ type: "fiche-technique", products: interest })}><FileText size={16} /> Demander la fiche technique</Button>
-              )}
-            </div>
+          <section className="min-w-0 border-t border-border pt-5" aria-labelledby="product-features">
+            <h2 id="product-features" className="text-2xl">Caractéristiques techniques</h2>
+            <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
+              {features.map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{k}</dt>
+                  <dd className="mt-1 text-sm font-medium text-foreground">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
         </div>
       </div>
 
-      <div className="mt-10 grid gap-8 border-t border-border pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
-        <div className="min-w-0">
-          <p className="text-sm leading-relaxed text-foreground/80"><strong className="font-semibold text-foreground">{product.name}</strong>{intro.slice(product.name.length)}</p>
-          <p className="mt-2 text-sm leading-relaxed text-foreground/80">{usage}</p>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Nos carreaux sont vendus par notre réseau de grossistes et de détaillants.</p>
-        </div>
-
-        <section className="min-w-0" aria-labelledby="product-features">
-          <h2 id="product-features" className="text-2xl">Caractéristiques techniques</h2>
-          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3">
-            {features.map(([k, v]) => (
-              <div key={k}>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{k}</dt>
-                <dd className="mt-1.5 text-sm font-medium text-foreground">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      </div>
+      <p className="mt-10 border-t border-border pt-8 text-sm leading-relaxed text-foreground/80"><strong className="font-semibold text-foreground">{product.name}</strong>{intro.slice(product.name.length)} {usage} Nos carreaux sont vendus par notre réseau de grossistes et de détaillants.</p>
 
       {others.length > 0 && (
         <section className="mt-14" aria-labelledby="product-autres">
