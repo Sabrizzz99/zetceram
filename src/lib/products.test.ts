@@ -109,7 +109,7 @@ describe("photos du catalogue", () => {
 });
 
 describe("filtres produits", () => {
-  const none = { destinations: [], formats: [], shapes: [] };
+  const none = { destinations: [], formats: [], finishes: [] };
 
   it("search finds a model by name, ignoring accents and case", () => {
     expect(filterProducts(products, { ...none, query: "mosaique" }).map((p) => p.name)).toEqual(["Mosaïque"]);
@@ -133,10 +133,10 @@ describe("filtres produits", () => {
     expect(result.every((p) => p.format === "30x30" || p.format === "hex-29x33")).toBe(true);
   });
 
-  it("combines groups: Mur + Hexagonal keeps only the 18 hexagonal models", () => {
-    const result = filterProducts(products, { ...none, destinations: ["Mur"], shapes: ["Hexagonal"] });
-    expect(result).toHaveLength(18);
-    expect(result.every((p) => p.format === "hex-29x33")).toBe(true);
+  it("combines groups: Sol + Mate keeps only the 30 × 30 models", () => {
+    const result = filterProducts(products, { ...none, destinations: ["Sol"], finishes: ["Mate"] });
+    expect(result).toHaveLength(products.filter((p) => p.format === "30x30").length);
+    expect(result.every((p) => p.format === "30x30")).toBe(true);
   });
 });
 

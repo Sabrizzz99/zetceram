@@ -34,7 +34,13 @@ export const formatIds = Object.keys(formats) as FormatId[];
 /** Filter options, in the order shown in the filter panel. */
 export const destinationOptions: Destination[] = ["Sol", "Mur"];
 export const formatFilterOptions: FormatId[] = ["15x30", "28x45", "hex-29x33", "30x30"];
-export const shapeOptions: Shape[] = ["Carré", "Rectangulaire", "Hexagonal"];
+export type Finish = "Mate" | "Brillante";
+export const finishOptions: Finish[] = ["Mate", "Brillante"];
+
+/** The 30 × 30 floor tiles are matte, the wall tiles are glazed glossy. */
+export function finishOf(format: FormatId): Finish {
+  return format === "30x30" ? "Mate" : "Brillante";
+}
 
 /** Thickness label to display, or null when none must be shown. */
 export function thicknessLabel(format: FormatId): string | null {
@@ -292,7 +298,7 @@ export function relatedProducts(product: Product, count = 4): Product[] {
 export type ProductFilters = {
   destinations: Destination[];
   formats: FormatId[];
-  shapes: Shape[];
+  finishes: Finish[];
   /** Free-text search on the model name and its family. */
   query?: string;
 };
@@ -312,7 +318,7 @@ export function filterProducts(list: Product[], filters: ProductFilters): Produc
     return (
       (filters.destinations.length === 0 || filters.destinations.some((d) => spec.destinations.includes(d))) &&
       (filters.formats.length === 0 || filters.formats.includes(p.format)) &&
-      (filters.shapes.length === 0 || filters.shapes.includes(spec.shape)) &&
+      (filters.finishes.length === 0 || filters.finishes.includes(finishOf(p.format))) &&
       (q === "" || fold(p.name).includes(q) || fold(spec.family).includes(q))
     );
   });

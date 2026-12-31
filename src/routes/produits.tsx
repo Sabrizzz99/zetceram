@@ -7,7 +7,7 @@ import { PageHero } from "../components/page-hero";
 import { ProductCard } from "../components/product-card";
 import { SiteFooter, SiteHeader } from "../components/site-chrome";
 import { filterSearchFields, filtersOnly, readFilters, visibleProducts } from "../lib/catalogue-search";
-import { countReferences, destinationOptions, formatFilterOptions, formats, products, shapeOptions, tileOf } from "../lib/products";
+import { countReferences, destinationOptions, formatFilterOptions, formats, products, finishOptions, tileOf } from "../lib/products";
 import { cn } from "../lib/utils";
 
 const searchSchema = z.object({
@@ -27,9 +27,9 @@ export const Route = createFileRoute("/produits")({
   head: () => ({
     meta: [
       { title: "Produits — ZET CERAM" },
-      { name: "description", content: "Le catalogue ZET CERAM : murs 28 × 45 et 15 × 30 cm, hexagonal 29 × 33 cm, sol 30 × 30 cm. Recherchez et filtrez les modèles par destination, format et forme." },
+      { name: "description", content: "Le catalogue ZET CERAM : murs 28 × 45 et 15 × 30 cm, hexagonal 29 × 33 cm, sol 30 × 30 cm. Recherchez et filtrez les modèles par destination, format et finition." },
       { property: "og:title", content: "Les produits ZET CERAM — Carreaux algériens en terre cuite émaillée" },
-      { property: "og:description", content: "Faïences murales, carreaux de sol et hexagones : trouvez votre modèle par destination, format et forme." },
+      { property: "og:description", content: "Faïences murales, carreaux de sol et hexagones : trouvez votre modèle par destination, format et finition." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -72,14 +72,14 @@ function ProduitsPage() {
   useEffect(() => setText(search.q ?? ""), [search.q]);
 
   const filters = filtersOnly(search);
-  const { destinations, formats: formatSel, shapes } = readFilters(filters);
+  const { destinations, formats: formatSel, finishes } = readFilters(filters);
   const visible = visibleProducts(filters);
-  const activeCount = destinations.length + formatSel.length + shapes.length;
+  const activeCount = destinations.length + formatSel.length + finishes.length;
   const hasFilters = activeCount > 0 || (search.q ?? "") !== "";
   const references = countReferences(visible);
 
   const list = (values: string[]) => (values.length > 0 ? values : undefined);
-  const setFilters = (patch: Partial<Pick<typeof search, "dest" | "format" | "forme" | "q">>) =>
+  const setFilters = (patch: Partial<Pick<typeof search, "dest" | "format" | "finition" | "q">>) =>
     navigate({ search: (prev) => ({ ...prev, ...patch }), replace: true, resetScroll: false });
   const reset = () => navigate({ search: {}, replace: true, resetScroll: false });
 
@@ -121,11 +121,11 @@ function ProduitsPage() {
             <div id="filtres" className={cn("mt-3 md:block", filtersOpen ? "block animate-fade-in" : "hidden")}>
               <FilterGroup title="Destination" options={destinationOptions} selected={destinations} label={(v) => v} count={(v) => visibleProducts({ dest: [v] }).length} onToggle={(v) => { void setFilters({ dest: list(toggle(destinations, v)) }); }} />
               <FilterGroup title="Format" options={formatFilterOptions} selected={formatSel} label={(v) => `${formats[v].filterLabel} cm`} count={(v) => visibleProducts({ format: [v] }).length} onToggle={(v) => { void setFilters({ format: list(toggle(formatSel, v)) }); }} />
-              <FilterGroup title="Forme" options={shapeOptions} selected={shapes} label={(v) => v} count={(v) => visibleProducts({ forme: [v] }).length} onToggle={(v) => { void setFilters({ forme: list(toggle(shapes, v)) }); }} />
+              <FilterGroup title="Finition" options={finishOptions} selected={finishes} label={(v) => v} count={(v) => visibleProducts({ finition: [v] }).length} onToggle={(v) => { void setFilters({ finition: list(toggle(finishes, v)) }); }} />
             </div>
           </aside>
 
-          <div key={`${destinations.join()}|${formatSel.join()}|${shapes.join()}`} className="animate-fade-in">
+          <div key={`${destinations.join()}|${formatSel.join()}|${finishes.join()}`} className="animate-fade-in">
             {visible.length === 0 && (
               <div className="border border-border bg-muted p-10 text-center">
                 <p className="font-display text-2xl">Aucun modèle ne correspond.</p>
