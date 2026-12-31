@@ -186,14 +186,23 @@ function hexaPhotosOf(name: string, kind: "tiles" | "ambiances"): Photo[] {
  */
 const generatedFiles = import.meta.glob<string>("../assets/ambiances/*/*.jpg", { eager: true, import: "default" });
 
+function generatedOrder(path: string, slug: string): string {
+  const stem = path.slice(path.lastIndexOf("/") + 1, -".jpg".length);
+  const number = /-(\d+)$/.exec(stem)?.[1] ?? "1";
+  const base = stem.replace(/-\d+$/, "");
+  const rank = (COLOUR_GROUPS[slug] ?? []).indexOf(colourName(base.slice(slug.length)));
+  return `${rank < 0 ? 9 : rank}-${base}-${number.padStart(3, "0")}`;
+}
+
 function generatedOf(format: FormatId, name: string): Photo[] {
   const slug = modelSlug(name);
   const prefix = `../assets/ambiances/${format}/`;
   return Object.keys(generatedFiles)
     .filter((path) => path.startsWith(prefix))
-    .sort((x, y) => x.localeCompare(y, "en"))
+    // Owner's colour order first; "<name>-2.jpg" is an earlier room shot, kept after the current one.
+    .sort((x, y) => generatedOrder(x, slug).localeCompare(generatedOrder(y, slug), "en"))
     .flatMap((path) => {
-      const stem = path.slice(prefix.length, -".jpg".length);
+      const stem = path.slice(prefix.length, -".jpg".length).replace(/-\d+$/, "");
       const url = generatedFiles[path];
       if (!url || (stem !== slug && !stem.startsWith(`${slug}-`))) return [];
       const colour = colourName(stem.slice(slug.length));
