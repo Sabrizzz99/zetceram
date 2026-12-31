@@ -72,8 +72,9 @@ describe("photos du catalogue", () => {
   const byId = (id: string) => products.find((p) => p.id === id)!;
   const file = (photo: { url: string } | undefined) => photo?.url.split("/").pop();
 
-  it("the first tile photo by name is the thumbnail", () => {
-    expect(file(thumbnail(byId("28x45/Etoile")))).toBe("etoile-bleu-bande.jpg");
+  it("the central decorative tile is the thumbnail, not the frieze", () => {
+    expect(file(thumbnail(byId("28x45/Etoile")))).toBe("etoile-bleu-unie.jpg");
+    expect(file(thumbnail(byId("15x30/Sfax")))).toBe("sfax-02.jpg");
     expect(file(thumbnail(byId("28x45/Britania")))).toBe("britania-01.jpg");
   });
 

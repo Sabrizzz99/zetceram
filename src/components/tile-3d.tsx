@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { formats, thicknessLabel, tileBox, type FormatId, type Photo } from "../lib/products";
+import { createRelief, reliefMode } from "../lib/relief";
 import { cn } from "../lib/utils";
 
 const START = { x: 6, y: -18 };
@@ -28,6 +29,31 @@ export function Tile3D({ photo, format, name, className, onOpen }: { photo: Phot
   const layers = Math.round((thicknessLabel(format) ? 11 : 7) / LAYER_GAP);
 
   useEffect(() => setAngle(START), [photo.url]);
+
+  const relief = reliefMode(photo.url);
+  const image = useRef<HTMLImageElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const light = useRef<((x: number, y: number) => void) | null>(null);
+  const [lit, setLit] = useState(false);
+
+  // The relief is drawn over the photo once it has loaded; without WebGL the photo stays as it is.
+  useEffect(() => {
+    const img = image.current;
+    if (!relief || !img) return;
+    const start = () => {
+      if (!canvas.current) return;
+      light.current = createRelief(canvas.current, img, relief);
+      setLit(light.current !== null);
+    };
+    if (img.complete && img.naturalWidth > 0) start();
+    else img.addEventListener("load", start, { once: true });
+    return () => img.removeEventListener("load", start);
+  }, [photo.url, relief]);
+
+  // The light comes from the upper left at rest, then from where the pointer is.
+  useEffect(() => {
+    light.current?.((angle.y - START.y) / 42 - 0.6, -0.6 - (angle.x - START.x) / 42);
+  }, [angle, lit]);
 
   // Mouse: the tilt follows the pointer, no button needed. Touch: drag to turn, tap to enlarge.
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
@@ -88,7 +114,8 @@ export function Tile3D({ photo, format, name, className, onOpen }: { photo: Phot
           {Array.from({ length: layers }, (_, i) => (
             <div key={i} aria-hidden="true" className="absolute inset-0 bg-terracotta" style={{ clipPath, transform: `translateZ(${-(i + 1) * LAYER_GAP}px)`, filter: `brightness(${0.62 + (i % 2) * 0.05})` }} />
           ))}
-          <img src={photo.url} alt={`Carreau ${name}, ${photo.label}`} width={photo.width} height={photo.height} draggable={false} className={cn("absolute inset-0 h-full w-full", photo.contain ? "object-contain" : "object-cover")} style={{ clipPath }} />
+          <img ref={image} src={photo.url} alt={`Carreau ${name}, ${photo.label}`} width={photo.width} height={photo.height} draggable={false} className={cn("absolute inset-0 h-full w-full", photo.contain ? "object-contain" : "object-cover")} style={{ clipPath }} />
+          {relief && <canvas ref={canvas} aria-hidden="true" data-testid="tile-3d-relief" className={cn("pointer-events-none absolute inset-0 h-full w-full", photo.contain ? "object-contain" : "object-cover", !lit && "invisible")} style={{ clipPath, transform: "translateZ(0.25px)" }} />}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ clipPath, transform: "translateZ(0.5px)", backgroundImage: "linear-gradient(105deg, transparent 38%, color-mix(in oklab, var(--background) 38%, transparent) 50%, transparent 62%)", backgroundSize: "260% 100%", backgroundPosition: `${50 + angle.y * 0.9}% 0` }} />
         </div>
       </div>

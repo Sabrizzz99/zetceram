@@ -269,9 +269,12 @@ export function tileOf(id: string, index = 0): Photo | undefined {
   return products.find((p) => p.id === id)?.tiles[index];
 }
 
-/** Thumbnail for the grid: the model's first tile photo, if any. */
+/** Models whose second photo is the central decorative tile, the first one being the frieze. */
+const CENTRAL_SECOND = /\/(andalous|antalia|babel|bizerte|carthage|chardon|gazelle|hammamet|hexa|kamar|ramos|senia|sfax|siirt|tlemcene|wejda|zellige)-02\.jpg$/;
+
+/** The picture of a model in the lists: the central decorative tile rather than the frieze. */
 export function thumbnail(p: Pick<Product, "tiles">): Photo | undefined {
-  return p.tiles[0];
+  return p.tiles.find((t) => /d[ée]co/i.test(t.label)) ?? p.tiles.find((t) => /-unie?\.jpg$/.test(t.url)) ?? p.tiles.find((t) => CENTRAL_SECOND.test(t.url)) ?? p.tiles[0];
 }
 
 /** One reference per tile visual; a model without tile visual counts as one reference. */
