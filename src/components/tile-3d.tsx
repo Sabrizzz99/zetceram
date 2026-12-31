@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { formats, thicknessLabel, tileBox, type FormatId, type Photo } from "../lib/products";
+import { technical } from "../lib/business";
 import { createRelief, reliefMode } from "../lib/relief";
 import { cn } from "../lib/utils";
 
@@ -116,7 +117,7 @@ export function Tile3D({ photo, format, name, className, onOpen }: { photo: Phot
           ))}
           <img ref={image} src={photo.url} alt={`Carreau ${name}, ${photo.label}`} width={photo.width} height={photo.height} draggable={false} className={cn("absolute inset-0 h-full w-full", photo.contain ? "object-contain" : "object-cover")} style={{ clipPath }} />
           {relief && <canvas ref={canvas} aria-hidden="true" data-testid="tile-3d-relief" className={cn("pointer-events-none absolute inset-0 h-full w-full", photo.contain ? "object-contain" : "object-cover", !lit && "invisible")} style={{ clipPath, transform: "translateZ(0.25px)" }} />}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ clipPath, transform: "translateZ(0.5px)", backgroundImage: "linear-gradient(105deg, transparent 38%, color-mix(in oklab, var(--background) 38%, transparent) 50%, transparent 62%)", backgroundSize: "260% 100%", backgroundPosition: `${50 + angle.y * 0.9}% 0` }} />
+          {technical[format].finish !== "Mate" && <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ clipPath, transform: "translateZ(0.5px)", backgroundImage: "linear-gradient(105deg, transparent 38%, color-mix(in oklab, var(--background) 38%, transparent) 50%, transparent 62%)", backgroundSize: "260% 100%", backgroundPosition: `${50 + angle.y * 0.9}% 0` }} />}
         </div>
       </div>
       <p className="pointer-events-none absolute bottom-3 left-3 text-xs text-muted-foreground">Survolez pour faire tourner · cliquez pour agrandir</p>
