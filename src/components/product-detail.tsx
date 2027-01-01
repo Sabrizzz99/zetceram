@@ -15,7 +15,7 @@ const pagerLink = "flex h-10 w-10 items-center justify-center rounded-sm text-co
 const galleryArrow = "absolute top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-md transition-colors duration-150 hover:bg-muted";
 const thumb = (active: boolean) => cn("block overflow-hidden rounded-md border-2 transition-colors duration-150", active ? "border-cobalt" : "border-transparent hover:border-border");
 
-/** Body of a model's page: name on top, room shot with the tile on its right, the specifications under the tile, then the description across the page. */
+/** Body of a model's page: name on top, room shot with the specifications under it, and on its right the tile with the description under it. */
 export function ProductDetail({ product, search, previous, next }: { product: Product; search: FilterSearch; previous?: Product | undefined; next?: Product | undefined }) {
   const [roomIndex, setRoomIndex] = useState(0);
   const [tileIndex, setTileIndex] = useState(0);
@@ -106,6 +106,18 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
           ) : (
             <p className="rounded-xl border border-border bg-muted p-6 text-sm text-muted-foreground">Mise en situation à venir.</p>
           )}
+
+          <section className="mt-6 border-t border-border pt-5" aria-labelledby="product-features">
+            <h2 id="product-features" className="text-2xl">Caractéristiques techniques</h2>
+            <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
+              {features.map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{k}</dt>
+                  <dd className="mt-1 text-sm font-medium text-foreground">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         </div>
 
         <div className="grid min-w-0 content-start gap-4">
@@ -142,21 +154,9 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
             </section>
           )}
 
-          <section className="min-w-0 border-t border-border pt-5" aria-labelledby="product-features">
-            <h2 id="product-features" className="text-2xl">Caractéristiques techniques</h2>
-            <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
-              {features.map(([k, v]) => (
-                <div key={k}>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{k}</dt>
-                  <dd className="mt-1 text-sm font-medium text-foreground">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+          <p className="border-t border-border pt-5 text-sm leading-relaxed text-foreground/80"><strong className="font-semibold text-foreground">{product.name}</strong>{intro.slice(product.name.length)} {usage} Nos carreaux sont vendus par notre réseau de grossistes et de détaillants.</p>
         </div>
       </div>
-
-      <p className="mt-10 border-t border-border pt-8 text-sm leading-relaxed text-foreground/80"><strong className="font-semibold text-foreground">{product.name}</strong>{intro.slice(product.name.length)} {usage} Nos carreaux sont vendus par notre réseau de grossistes et de détaillants.</p>
 
       {others.length > 0 && (
         <section className="mt-14" aria-labelledby="product-autres">
