@@ -56,10 +56,7 @@ export function ProductDetail({ product, search, previous, next }: { product: Pr
     <article className="mx-auto max-w-7xl px-5 pb-16 pt-4 lg:px-8">
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <h1 className="text-4xl sm:text-5xl">{product.name}</h1>
-        <p className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className="rounded-full bg-primary px-4 py-1.5 text-primary-foreground">{spec.label}</span>
-          <span className="rounded-full border border-border px-4 py-1.5">Finition {sheet.finish.toLowerCase()}</span>
-        </p>
+        <span className="rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground">{spec.label}</span>
         <div className="ml-auto flex items-center">
           {previous && <Link to="/produits/$slug" params={{ slug: previous.slug }} search={search} replace className={pagerLink} aria-label={`Modèle précédent : ${previous.name}`}><ChevronLeft size={18} /></Link>}
           <Link to="/produits" search={search} className={pagerLink} aria-label="Retour à la grille des produits"><LayoutGrid size={16} /></Link>
